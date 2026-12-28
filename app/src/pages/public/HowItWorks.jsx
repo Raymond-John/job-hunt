@@ -15,7 +15,7 @@ export default function HowItWorks() {
             JobHunt combines AI matching with a human team that reviews every application
             and verifies every employer invitation before it reaches you.
           </p>
-          <div className="jh-steps-grid" style={{ gridTemplateColumns: '1fr 1fr', maxWidth: 900, margin: '0 auto' }}>
+          <div className="jh-steps-grid jh-grid-2" style={{ maxWidth: 900, margin: '0 auto' }}>
             {HOW_STEPS.map((s, i) => (
               <div key={s.title} className="jh-card jh-card-pad jh-card-hover" style={{ position: 'relative', overflow: 'hidden' }}>
                 <div style={{ position: 'absolute', top: '.9rem', right: '1.1rem', fontSize: '2.4rem', fontWeight: 800, color: 'var(--jh-blue-soft)', lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</div>

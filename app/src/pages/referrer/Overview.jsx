@@ -40,7 +40,7 @@ export default function ReferrerOverview() {
               <input className="jh-input" readOnly value={REFERRAL_LINK} style={{ fontSize: '.82rem' }} />
               <CopyButton text={REFERRAL_LINK} label="Copy" />
             </div>
-            <div className="d-flex gap-2 mt-3">
+            <div className="d-flex gap-2 mt-3 flex-wrap">
               <a className="jh-btn jh-btn-outline jh-btn-sm" href={`https://wa.me/?text=${encodeURIComponent('Join me on JobHunt: ' + REFERRAL_LINK)}`} target="_blank" rel="noreferrer"><Share2 size={14} /> WhatsApp</a>
               <a className="jh-btn jh-btn-outline jh-btn-sm" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent('Check out JobHunt: ' + REFERRAL_LINK)}`} target="_blank" rel="noreferrer">X / Twitter</a>
               <Link to="/referrer/link" className="jh-btn jh-btn-ghost jh-btn-sm">Details <ArrowRight size={14} /></Link>

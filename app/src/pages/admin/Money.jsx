@@ -21,7 +21,7 @@ export function SubscriptionsPage() {
   return (
     <div>
       <PageHeader title="Subscription Plans" subtitle="Manage plans, pricing and interview limits." />
-      <div className="jh-jobs-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+      <div className="jh-jobs-grid">
         {plans.map((p) => (
           <Card key={p.id} className="jh-plan" style={{ position: 'relative', opacity: p.active ? 1 : .55 }}>
             {!p.active && <span className="jh-plan-ribbon" style={{ background: 'var(--jh-red)' }}>Inactive</span>}

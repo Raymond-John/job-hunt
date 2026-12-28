@@ -5,8 +5,9 @@
 @import './variables.css';
 
 * { -webkit-font-smoothing: antialiased; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
+  overflow-x: clip;
   font-family: var(--jh-font);
   background: var(--jh-bg);
   color: var(--jh-text);
@@ -479,12 +480,18 @@ a:hover { color: var(--jh-blue-dark); }
 .jh-hero-glow.g1 { width: 380px; height: 380px; background: rgba(37,99,235,.12); top: -120px; right: -80px; }
 .jh-hero-glow.g2 { width: 300px; height: 300px; background: rgba(22,163,74,.08); bottom: -140px; left: -100px; }
 .jh-hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 3.5rem; align-items: center; }
+.jh-hero-grid > * { min-width: 0; }
 .jh-hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); line-height: 1.1; margin-bottom: 1.2rem; }
 .jh-hero-sub { font-size: 1.12rem; color: var(--jh-muted); max-width: 560px; margin-bottom: 1.8rem; }
 .jh-hero-cta { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
 .jh-hero-note { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--jh-muted); }
 .jh-hero-visual { position: relative; }
 @media (max-width: 960px) { .jh-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; } .jh-hero { padding: 3.5rem 0; } }
+@media (max-width: 640px) {
+  .jh-hero h1 { font-size: 2.05rem; }
+  .jh-hero-sub { font-size: 1rem; }
+  .jh-hero { padding: 3rem 0 2.5rem; }
+}
 
 /* Dashboard mock (hero visual) */
 .jh-dash-mock { background: #fff; border: 1px solid var(--jh-border); border-radius: 18px; box-shadow: var(--jh-shadow-lg); overflow: hidden; }
@@ -527,6 +534,8 @@ a:hover { color: var(--jh-blue-dark); }
 .jh-step-card p { font-size: .85rem; color: var(--jh-muted); margin: 0; }
 @media (max-width: 960px) { .jh-steps-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .jh-steps-grid { grid-template-columns: 1fr; } }
+.jh-grid-2 { grid-template-columns: 1fr 1fr !important; }
+@media (max-width: 560px) { .jh-grid-2 { grid-template-columns: 1fr !important; } }
 
 /* ---------- Split / benefits ---------- */
 .jh-split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: center; }

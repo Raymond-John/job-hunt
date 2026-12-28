@@ -19,7 +19,7 @@ export default function Pricing() {
             Payments are processed securely via Paystack. A successful interview is one verified
             by our team and confirmed by the employer. Employment is never guaranteed.
           </Note>
-          <div className="jh-jobs-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+          <div className="jh-jobs-grid">
             {PLANS.map((p) => (
               <div key={p.id} className={`jh-card jh-card-pad jh-plan ${p.featured ? 'jh-plan-featured' : ''}`} style={{ position: 'relative' }}>
                 {p.featured && <span className="jh-plan-ribbon">Recommended</span>}

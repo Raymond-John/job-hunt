@@ -107,7 +107,7 @@ export default function Subscription() {
 
       {/* Plans */}
       <h3 id="plans" style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>All plans</h3>
-      <div className="jh-jobs-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', marginBottom: '2rem' }}>
+      <div className="jh-jobs-grid" style={{ marginBottom: '2rem' }}>
         {PLANS.map((p) => (
           <div key={p.id} className={`jh-card jh-card-pad jh-plan ${p.featured ? 'jh-plan-featured' : ''}`} style={{ position: 'relative' }}>
             {p.featured && <span className="jh-plan-ribbon">Recommended</span>}
