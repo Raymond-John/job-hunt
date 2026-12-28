@@ -1,0 +1,50 @@
+/* =========================================================
+   JobHunt AI — design tokens
+   Premium SaaS palette: deep navy ink, professional blue,
+   soft grey surfaces, green success accents.
+   ========================================================= */
+:root {
+  /* Brand */
+  --jh-navy: #0b1f3a;
+  --jh-navy-2: #12294a;
+  --jh-navy-3: #1b3a66;
+  --jh-blue: #2563eb;
+  --jh-blue-dark: #1d4ed8;
+  --jh-blue-soft: #e8efff;
+  --jh-blue-mid: #93b4f5;
+
+  /* Neutrals */
+  --jh-bg: #f4f6fa;
+  --jh-card: #ffffff;
+  --jh-surface-2: #f8fafc;
+  --jh-border: #e6eaf2;
+  --jh-border-2: #d7deea;
+  --jh-text: #0f172a;
+  --jh-text-2: #334155;
+  --jh-muted: #64748b;
+  --jh-faint: #94a3b8;
+
+  /* Status */
+  --jh-green: #16a34a;
+  --jh-green-soft: #e7f6ec;
+  --jh-amber: #d97706;
+  --jh-amber-soft: #fdf1e0;
+  --jh-red: #dc2626;
+  --jh-red-soft: #fdecec;
+  --jh-violet: #7c3aed;
+  --jh-violet-soft: #f1eafd;
+  --jh-cyan: #0891b2;
+  --jh-cyan-soft: #e0f5fa;
+
+  /* Shape & depth */
+  --jh-radius: 14px;
+  --jh-radius-sm: 9px;
+  --jh-radius-lg: 20px;
+  --jh-shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+  --jh-shadow: 0 4px 18px rgba(15, 23, 42, .07);
+  --jh-shadow-lg: 0 18px 44px rgba(15, 23, 42, .12);
+  --jh-ease: .22s ease;
+
+  /* Type */
+  --jh-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
