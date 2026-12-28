@@ -1,11 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { MapPin, Briefcase, Search, Sparkles, Radio } from 'lucide-react';
-import { JOB_CATEGORIES, JOB_TYPES, JOB_LEVELS, CURRENT_USER } from '../../data/index.js';
-import { fetchRemoteJobs, mergeJobs } from '../../services/jobsApi.js';
+import { MapPin, Briefcase, Search, Sparkles } from 'lucide-react';
+import { JOBS as CURATED_JOBS, JOB_CATEGORIES, JOB_TYPES, JOB_LEVELS, CURRENT_USER } from '../../data/index.js';
 import { store } from '../../store.js';
 import { PageHeader, Card, Badge, Modal, Field, Icon, Note, useToast, EmptyState } from '../../components/ui.jsx';
-
-const isRemoteJob = (j) => /^(AW|RM|JY|RO)-/.test(j.id);
 
 function JobCard({ job, onOpen, assigned }) {
   return (
@@ -85,42 +82,26 @@ export default function Jobs() {
   const [assignedOnly, setAssignedOnly] = useState(false);
   const [selected, setSelected] = useState(null);
 
-  /* Live job feeds */
-  const [remote, setRemote] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [report, setReport] = useState([]);
+  /* This page shows only admin-curated opportunities: jobs the admin
+     assigned to this user, jobs the admin added manually, and the
+     platform's curated listings. Live job-board feeds live in the
+     admin dashboard only. */
   const [adminJobs, setAdminJobs] = useState(() => store.get().adminJobs);
   const [assignments, setAssignments] = useState(() => store.assignmentsFor(CURRENT_USER.id));
-  const [jobStatus, setJobStatus] = useState(() => store.get().jobStatus || {});
 
-  useEffect(() => {
-    let alive = true;
-    fetchRemoteJobs().then(({ jobs, sources }) => {
-      if (!alive) return;
-      setRemote(jobs); setReport(sources); setLoading(false);
-    }).catch(() => { if (alive) setLoading(false); });
-    const unsub = store.subscribe(() => {
-      setAdminJobs(store.get().adminJobs);
-      setAssignments(store.assignmentsFor(CURRENT_USER.id));
-      setJobStatus(store.get().jobStatus || {});
-    });
-    return () => { alive = false; unsub(); };
-  }, []);
+  useEffect(() => store.subscribe(() => {
+    setAdminJobs(store.get().adminJobs);
+    setAssignments(store.assignmentsFor(CURRENT_USER.id));
+  }), []);
 
   const assignedIds = useMemo(() => new Set(assignments.map((a) => a.jobId)), [assignments]);
 
-  /* Candidates only see curated listings: local/admin-added jobs plus
-     remote jobs the admin approved — or that were assigned to them.
-     Raw live feeds stay in the admin review queue. */
   const allJobs = useMemo(() => {
-    const merged = mergeJobs(remote, adminJobs)
-      .filter((j) => jobStatus[j.id] !== 'Rejected')
-      .filter((j) => !isRemoteJob(j) || jobStatus[j.id] === 'Approved' || assignedIds.has(j.id))
-      .map((j) => jobStatus[j.id] === 'Approved' ? { ...j, status: 'Approved for Application' } : j);
-    const seen = new Set(merged.map((j) => j.id));
+    const base = [...adminJobs, ...CURATED_JOBS];
+    const seen = new Set(base.map((j) => j.id));
     const snaps = assignments.map((a) => a.job).filter((jb) => jb && !seen.has(jb.id));
-    return [...snaps, ...merged];
-  }, [remote, adminJobs, jobStatus, assignments, assignedIds]);
+    return [...snaps, ...base];
+  }, [adminJobs, assignments]);
 
   const locations = useMemo(() => ['All', ...new Set(allJobs.map((j) => j.location).filter(Boolean))], [allJobs]);
   const filtered = useMemo(() => allJobs.filter((j) =>
@@ -134,26 +115,7 @@ export default function Jobs() {
 
   return (
     <div>
-      <PageHeader title="Find Jobs" subtitle={
-        loading ? 'Curating opportunities for you…'
-        : `${filtered.length} curated opportunities · reviewed by our team`
-      } />
-
-      {/* Live source status */}
-      {!loading && (
-        <div className="jh-note blue mb-3" style={{ alignItems: 'center' }}>
-          <Radio size={16} style={{ flex: 'none', animation: 'jhPulse 1.6s infinite' }} />
-          <span>
-            Our team reviews listings from: {report.map((r) => (
-              <span key={r.name} className="jh-chip" style={{ marginRight: '.35rem', fontSize: '.72rem', background: r.ok ? 'var(--jh-green-soft)' : 'var(--jh-red-soft)', color: r.ok ? '#15803d' : '#b91c1c' }}>
-                {r.name} {r.ok ? `· ${r.count}` : '· offline'}
-              </span>
-            ))}
-            {report.every((r) => !r.ok) && ' — showing sample listings'}
-          </span>
-        </div>
-      )}
-      {loading && <div className="jh-skeleton" style={{ height: 90, marginBottom: '1rem' }} />}
+      <PageHeader title="Find Jobs" subtitle={`${filtered.length} opportunities matched and assigned by our team`} />
 
       {/* Filters */}
       <Card className="mb-4">
@@ -193,11 +155,7 @@ export default function Jobs() {
         </div>
       </Card>
 
-      {loading ? (
-        <div className="jh-jobs-grid">
-          {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="jh-skeleton" style={{ height: 210, borderRadius: 'var(--jh-radius)' }} />)}
-        </div>
-      ) : filtered.length === 0 ? (
+      {filtered.length === 0 ? (
         <Card><EmptyState title="No jobs match your filters" text="Try broadening your search or updating your profile preferences." /></Card>
       ) : (
         <div className="jh-jobs-grid">
