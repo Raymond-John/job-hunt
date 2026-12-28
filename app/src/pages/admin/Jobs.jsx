@@ -1,14 +1,18 @@
-import React, { useMemo, useState } from 'react';
-import { JOBS, JOB_SOURCES, AGENT_MATCHES } from '../../data/index.js';
+import React, { useEffect, useMemo, useState } from 'react';
+import { JOBS, JOB_SOURCES, AGENT_MATCHES, DEMO_USERS, CURRENT_USER } from '../../data/index.js';
+import { store } from '../../store.js';
 import { PageHeader, Card, CardTitle, DataTable, Badge, Modal, Field, Pagination, ConfirmDialog, useToast, Icon, StatCard, Avatar } from '../../components/ui.jsx';
-import { Plus, Pencil, Trash2, Search, CheckCircle2, XCircle, Eye } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, CheckCircle2, XCircle, Eye, UserPlus } from 'lucide-react';
 
 const emptyJob = { title: '', company: '', location: '', type: 'Hybrid', salary: '', level: 'Entry', category: 'Other', url: '', closing: '', desc: '', req: '', source: 'Manual' };
 
 /* ---------------- Job management ---------------- */
 export function JobsPage() {
   const toast = useToast();
-  const [jobs, setJobs] = useState(JOBS.map((j) => ({ ...j, adminStatus: 'Approved' })));
+  const [jobs, setJobs] = useState(() => {
+    const extra = store.get().adminJobs.map((j) => ({ ...j, adminStatus: 'Approved' }));
+    return [...extra, ...JOBS.map((j) => ({ ...j, adminStatus: 'Approved' }))];
+  });
   const [status, setStatus] = useState('All');
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
@@ -17,6 +21,9 @@ export function JobsPage() {
   const [form, setForm] = useState(emptyJob);
   const [view, setView] = useState(null);
   const [confirmDel, setConfirmDel] = useState(null);
+  const [assignTarget, setAssignTarget] = useState(null); // job being assigned
+  const [assignUserId, setAssignUserId] = useState('');
+  const [assignments, setAssignments] = useState(() => store.get().assignments);
 
   const filtered = useMemo(() => jobs.filter((j) =>
     (status === 'All' || j.adminStatus === status) &&
@@ -26,11 +33,17 @@ export function JobsPage() {
   const rows = filtered.slice((page - 1) * perPage, page * perPage);
 
   const setAdmin = (j, s) => { setJobs((x) => x.map((i) => i.id === j.id ? { ...i, adminStatus: s } : i)); toast(`Job ${s.toLowerCase()}.`, s === 'Approved' ? 'success' : 'warning'); };
+  useEffect(() => store.subscribe(() => setAssignments(store.get().assignments)), []);
+
+  const assignedCount = (jobId) => assignments.filter((a) => a.jobId === jobId).length;
+
   const save = () => {
     if (!form.title || !form.company) { toast('Title and company are required.', 'warning'); return; }
     if (modal === 'add') {
-      setJobs((s) => [{ ...form, id: 'J-' + Date.now(), match: 0, discovered: new Date().toISOString().slice(0, 10), status: 'New Match', skills: [], adminStatus: 'Approved' }, ...s]);
-      toast('Job added.', 'success');
+      const newJob = { ...form, id: 'J-' + Date.now(), match: 0, discovered: new Date().toISOString().slice(0, 10), status: 'New Match', skills: [], adminStatus: 'Approved' };
+      setJobs((s) => [newJob, ...s]);
+      store.addJob(newJob);
+      toast('Job added — now visible to candidates.', 'success');
     } else {
       setJobs((s) => s.map((j) => j.id === modal.id ? { ...j, ...form } : j));
       toast('Job updated.', 'success');
@@ -67,6 +80,7 @@ export function JobsPage() {
                   <button className="jh-icon-btn" style={{ width: 30, height: 30, color: 'var(--jh-red)' }} title="Reject" onClick={() => setAdmin(r, 'Rejected')}><XCircle size={13} /></button>
                 </>}
                 {r.adminStatus !== 'Discovered' && <button className="jh-icon-btn" style={{ width: 30, height: 30, color: 'var(--jh-red)' }} title="Delete" onClick={() => setConfirmDel(r)}><Trash2 size={13} /></button>}
+                <button className="jh-icon-btn" style={{ width: 30, height: 30, color: 'var(--jh-blue)' }} title="Assign to candidate" onClick={() => { setAssignTarget(r); setAssignUserId(''); }}><UserPlus size={13} /></button>
                 <button className="jh-icon-btn" style={{ width: 30, height: 30 }} title="Edit" onClick={() => { setForm({ ...emptyJob, ...r }); setModal(r); }}><Pencil size={13} /></button>
               </div>
             )},
@@ -75,6 +89,30 @@ export function JobsPage() {
         />
         <Pagination page={page} pages={pages} onChange={setPage} />
       </Card>
+
+      {/* Assign to candidate modal */}
+      <Modal open={!!assignTarget} onClose={() => setAssignTarget(null)} title={`Assign — ${assignTarget?.title}`}
+        footer={<><button className="jh-btn jh-btn-ghost" onClick={() => setAssignTarget(null)}>Cancel</button>
+          <button className="jh-btn jh-btn-primary" disabled={!assignUserId} onClick={() => {
+            const u = DEMO_USERS.find((x) => x.id === assignUserId);
+            store.assignJob(assignTarget, u);
+            toast(`"${assignTarget.title}" assigned to ${u.name}. They'll see it under Find Jobs.`, 'success');
+            setAssignTarget(null);
+          }}><UserPlus size={15} /> Assign Job</button></>}>
+        <p style={{ fontSize: '.86rem', color: 'var(--jh-text-2)' }}>Pick the candidate this opportunity is for. Assigned jobs appear at the top of their Find Jobs page.</p>
+        <Field label="Candidate" required>
+          <select className="jh-select" value={assignUserId} onChange={(e) => setAssignUserId(e.target.value)}>
+            <option value="">Select a user…</option>
+            {DEMO_USERS.map((u) => <option key={u.id} value={u.id}>{u.name} — {u.email} ({u.plan})</option>)}
+          </select>
+        </Field>
+        {assignTarget && (
+          <div className="jh-card" style={{ padding: '.9rem', background: 'var(--jh-surface-2)', fontSize: '.84rem' }}>
+            <b style={{ color: 'var(--jh-navy)' }}>{assignTarget.title}</b> · {assignTarget.company} · {assignTarget.location}
+            {assignedCount(assignTarget.id) > 0 && <div className="jh-muted" style={{ fontSize: '.76rem', marginTop: '.3rem' }}>Already assigned to {assignedCount(assignTarget.id)} candidate(s).</div>}
+          </div>
+        )}
+      </Modal>
 
       {/* Add/Edit modal */}
       <Modal open={!!modal} onClose={() => setModal(null)} title={modal === 'add' ? 'Add job' : `Edit — ${form.title}`} size="lg"

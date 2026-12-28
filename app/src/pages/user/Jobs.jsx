@@ -1,9 +1,11 @@
-import React, { useMemo, useState } from 'react';
-import { MapPin, Briefcase, Search, Filter, ArrowRight, Sparkles } from 'lucide-react';
-import { JOBS, JOB_CATEGORIES, JOB_TYPES, JOB_LEVELS } from '../../data/index.js';
-import { PageHeader, Card, Badge, Modal, Field, Icon, Note, useToast } from '../../components/ui.jsx';
+import React, { useEffect, useMemo, useState } from 'react';
+import { MapPin, Briefcase, Search, Sparkles, Radio } from 'lucide-react';
+import { JOB_CATEGORIES, JOB_TYPES, JOB_LEVELS, CURRENT_USER } from '../../data/index.js';
+import { fetchRemoteJobs, mergeJobs } from '../../services/jobsApi.js';
+import { store } from '../../store.js';
+import { PageHeader, Card, Badge, Modal, Field, Icon, Note, useToast, EmptyState } from '../../components/ui.jsx';
 
-function JobCard({ job, onOpen }) {
+function JobCard({ job, onOpen, assigned }) {
   return (
     <Card hover className="jh-job-card" style={{ cursor: 'pointer' }} onClick={() => onOpen(job)}>
       <div className="jh-job-head">
@@ -21,9 +23,13 @@ function JobCard({ job, onOpen }) {
         <span><MapPin size={13} /> {job.location}</span>
         <span><Briefcase size={13} /> {job.type}</span>
         <span>{job.level}</span>
-        <Badge status={job.status} />
+        {assigned && <Badge status="Approved for Application" />}
+        {!assigned && <Badge status={job.status} />}
       </div>
-      <div className="jh-muted" style={{ fontSize: '.74rem', marginTop: '.7rem' }}>Discovered {job.discovered}</div>
+      <div className="jh-muted" style={{ fontSize: '.74rem', marginTop: '.7rem', display: 'flex', justifyContent: 'space-between' }}>
+        <span>Discovered {job.discovered}</span>
+        {job.source && <span className="jh-chip" style={{ fontSize: '.68rem', padding: '.15rem .5rem' }}>{job.source}</span>}
+      </div>
     </Card>
   );
 }
@@ -33,8 +39,10 @@ function JobDetail({ job, onClose }) {
     <Modal open onClose={onClose} title={job.title} size="lg"
       footer={<>
         <button className="jh-btn jh-btn-ghost" onClick={onClose}>Close</button>
+        {job.url?.startsWith('http') && <a className="jh-btn jh-btn-outline" href={job.url} target="_blank" rel="noreferrer">Original posting</a>}
         <button className="jh-btn jh-btn-primary" onClick={() => { onClose(); }}><Sparkles size={15} /> Request Application</button>
       </>}>
+      {job.source && <div className="jh-muted" style={{ fontSize: '.76rem', marginBottom: '.8rem' }}>Source: <b>{job.source}</b>{job.remote ? ' · Remote-friendly' : ''}</div>}
       <div className="d-flex align-items-center gap-3 mb-3">
         <span className="jh-company-logo" style={{ background: `hsl(${(job.company.length * 47) % 360} 45% 38%)`, width: 52, height: 52, fontSize: '1rem' }}>
           {job.company.split(' ').map((w) => w[0]).slice(0, 2).join('')}
@@ -72,20 +80,66 @@ export default function Jobs() {
   const [type, setType] = useState('All');
   const [level, setLevel] = useState('All');
   const [loc, setLoc] = useState('All');
+  const [assignedOnly, setAssignedOnly] = useState(false);
   const [selected, setSelected] = useState(null);
 
-  const locations = useMemo(() => ['All', ...new Set(JOBS.map((j) => j.location))], []);
-  const filtered = useMemo(() => JOBS.filter((j) =>
+  /* Live job feeds */
+  const [remote, setRemote] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [report, setReport] = useState([]);
+  const [adminJobs, setAdminJobs] = useState(() => store.get().adminJobs);
+  const [assignments, setAssignments] = useState(() => store.assignmentsFor(CURRENT_USER.id));
+
+  useEffect(() => {
+    let alive = true;
+    fetchRemoteJobs().then(({ jobs, sources }) => {
+      if (!alive) return;
+      setRemote(jobs); setReport(sources); setLoading(false);
+    }).catch(() => { if (alive) setLoading(false); });
+    const unsub = store.subscribe(() => {
+      setAdminJobs(store.get().adminJobs);
+      setAssignments(store.assignmentsFor(CURRENT_USER.id));
+    });
+    return () => { alive = false; unsub(); };
+  }, []);
+
+  const allJobs = useMemo(() => mergeJobs(remote, adminJobs), [remote, adminJobs]);
+  const assignedIds = useMemo(() => new Set(assignments.map((a) => a.jobId)), [assignments]);
+
+  const locations = useMemo(() => ['All', ...new Set(allJobs.map((j) => j.location).filter(Boolean))], [allJobs]);
+  const filtered = useMemo(() => allJobs.filter((j) =>
+    (!assignedOnly || assignedIds.has(j.id)) &&
     (cat === 'All' || j.category === cat) &&
     (type === 'All' || j.type === type) &&
     (level === 'All' || j.level === level) &&
     (loc === 'All' || j.location === loc) &&
     (q === '' || `${j.title} ${j.company} ${j.skills.join(' ')}`.toLowerCase().includes(q.toLowerCase()))
-  ).sort((a, b) => b.match - a.match), [q, cat, type, level, loc]);
+  ).sort((a, b) => (assignedIds.has(b.id) ? 1 : 0) - (assignedIds.has(a.id) ? 1 : 0) || b.match - a.match), [allJobs, q, cat, type, level, loc, assignedOnly, assignedIds]);
+
+  const liveCount = report.filter((r) => r.ok).length;
 
   return (
     <div>
-      <PageHeader title="Find Jobs" subtitle={`${filtered.length} opportunities matched to your profile`} />
+      <PageHeader title="Find Jobs" subtitle={
+        loading ? 'Loading opportunities…'
+        : `${filtered.length} opportunities · ${liveCount} live source${liveCount === 1 ? '' : 's'} connected`
+      } />
+
+      {/* Live source status */}
+      {!loading && (
+        <div className="jh-note blue mb-3" style={{ alignItems: 'center' }}>
+          <Radio size={16} style={{ flex: 'none', animation: 'jhPulse 1.6s infinite' }} />
+          <span>
+            Live feeds: {report.map((r) => (
+              <span key={r.name} className="jh-chip" style={{ marginRight: '.35rem', fontSize: '.72rem', background: r.ok ? 'var(--jh-green-soft)' : 'var(--jh-red-soft)', color: r.ok ? '#15803d' : '#b91c1c' }}>
+                {r.name} {r.ok ? `· ${r.count}` : '· offline'}
+              </span>
+            ))}
+            {report.every((r) => !r.ok) && ' — showing sample listings'}
+          </span>
+        </div>
+      )}
+      {loading && <div className="jh-skeleton" style={{ height: 90, marginBottom: '1rem' }} />}
 
       {/* Filters */}
       <Card className="mb-4">
@@ -115,13 +169,25 @@ export default function Jobs() {
             </select>
           </div>
         </div>
+        <div className="d-flex gap-2 mt-3 align-items-center">
+          <button className={`jh-btn jh-btn-sm ${assignedOnly ? 'jh-btn-primary' : 'jh-btn-outline'}`} onClick={() => setAssignedOnly((v) => !v)}>
+            <Sparkles size={14} /> Assigned to me {assignments.length > 0 && `(${assignments.length})`}
+          </button>
+          {assignments.length > 0 && (
+            <span className="jh-muted" style={{ fontSize: '.78rem' }}>Our team picked these specifically for your profile.</span>
+          )}
+        </div>
       </Card>
 
-      {filtered.length === 0 ? (
-        <Card><div className="jh-empty"><Icon name="search" size={30} /><b>No jobs match your filters</b><p>Try broadening your search or updating your profile preferences.</p></div></Card>
+      {loading ? (
+        <div className="jh-jobs-grid">
+          {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="jh-skeleton" style={{ height: 210, borderRadius: 'var(--jh-radius)' }} />)}
+        </div>
+      ) : filtered.length === 0 ? (
+        <Card><EmptyState title="No jobs match your filters" text="Try broadening your search or updating your profile preferences." /></Card>
       ) : (
         <div className="jh-jobs-grid">
-          {filtered.map((j) => <JobCard key={j.id} job={j} onOpen={setSelected} />)}
+          {filtered.map((j) => <JobCard key={j.id} job={j} onOpen={setSelected} assigned={assignedIds.has(j.id)} />)}
         </div>
       )}
 
