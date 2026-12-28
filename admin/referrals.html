@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Referral Management – Admin Console – JOB HUNT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="dash admin" data-root="../" data-area="admin" data-page="referrals">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Referral Management</h1><p>Referral performance and every referral record.</p></div></div>
+
+        <section class="kpi-grid">
+          <div class="stat-card"><span class="ico blue"><i data-lucide="mouse-pointer-click"></i></span><div><div class="lbl">Link clicks</div><div class="val">1,284</div></div></div>
+          <div class="stat-card"><span class="ico"><i data-lucide="user-plus"></i></span><div><div class="lbl">Referred registrations</div><div class="val">236</div></div></div>
+          <div class="stat-card"><span class="ico green"><i data-lucide="badge-check"></i></span><div><div class="lbl">Converted to subscription</div><div class="val">92</div></div></div>
+          <div class="stat-card"><span class="ico gold"><i data-lucide="trending-up"></i></span><div><div class="lbl">Conversion rate</div><div class="val">39%</div></div></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="toolbar" style="margin:0"><div class="search-box"><i data-lucide="search"></i><input class="form-control" type="search" placeholder="Search referrer or referred member…" data-filter-input="#refm-wrap" aria-label="Search referrals"></div>
+              <select class="form-control" data-filter-select="#refm-wrap" data-col="4" aria-label="Filter by subscription"><option value="">All</option><option>Subscribed</option><option>Registered</option></select></div>
+          </div>
+          <div class="table-wrap" id="refm-wrap">
+            <table class="table">
+              <thead><tr><th>Referrer</th><th>Referral code</th><th>Referred member</th><th>Registered</th><th>Subscription</th><th>Commission</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><b>Amina Okafor</b></td><td>AMINA-7K2P</td><td>Tunde Bakare</td><td>05 Dec 2026</td><td><span class="badge badge-success">Subscribed</span></td><td>₦3,000</td><td><button class="icon-action" data-view-row="Referral details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr><td><b>Amina Okafor</b></td><td>AMINA-7K2P</td><td>Grace Eze</td><td>28 Nov 2026</td><td><span class="badge badge-success">Subscribed</span></td><td>₦3,000</td><td><button class="icon-action" data-view-row="Referral details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr><td><b>Amina Okafor</b></td><td>AMINA-7K2P</td><td>Ibrahim Musa</td><td>19 Nov 2026</td><td><span class="badge badge-warning">Registered</span></td><td>—</td><td><button class="icon-action" data-view-row="Referral details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr><td><b>Grace Eze</b></td><td>GRACE-4M9X</td><td>Chioma Nwosu</td><td>02 Nov 2026</td><td><span class="badge badge-success">Subscribed</span></td><td>₦3,000</td><td><button class="icon-action" data-view-row="Referral details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr><td><b>Tunde Bakare</b></td><td>TUNDE-2Q8L</td><td>David Adeyemi</td><td>24 Oct 2026</td><td><span class="badge badge-warning">Registered</span></td><td>—</td><td><button class="icon-action" data-view-row="Referral details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr class="empty-row" style="display:none"><td colspan="7">No referrals match your filters.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

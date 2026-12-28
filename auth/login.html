@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Login – JOB HUNT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body data-root="../" data-page="login">
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a class="logo" href="../index.html"><span class="logo-mark"><i data-lucide="briefcase-business"></i></span><span>JOB<em>HUNT</em></span></a>
+      <div>
+        <h2>Welcome back to your <em>career dashboard.</em></h2>
+        <ul class="auth-bullets">
+          <li><i data-lucide="calendar-check"></i> Track interviews and applications</li>
+          <li><i data-lucide="users"></i> Manage your referrals and earnings</li>
+          <li><i data-lucide="shield-check"></i> Verified interview information</li>
+        </ul>
+        <div class="auth-quote">“A clear dashboard and a real team behind it made my job search far less stressful.”<b>Sample testimonial placeholder</b></div>
+      </div>
+      <small>© JOB HUNT. Placement assistance only; job offers are not guaranteed.</small>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box">
+        <a class="back-link" href="../index.html"><i data-lucide="arrow-left"></i> Back to home</a>
+        <h1>Log in</h1>
+        <p class="sub">Enter your details to access your account.</p>
+
+        <form id="login-form" novalidate>
+          <div class="form-group"><label class="form-label" for="email">Email address</label>
+            <input class="form-control" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email"><div class="field-error"></div></div>
+          <div class="form-group"><label class="form-label" for="password">Password</label>
+            <div class="input-icon"><input class="form-control" id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password"><button class="toggle-btn" type="button" data-toggle-password aria-label="Show password"><i data-lucide="eye"></i></button></div><div class="field-error"></div></div>
+          <div class="auth-row">
+            <label class="check"><input type="checkbox" name="remember"> Remember me</label>
+            <a href="forgot-password.html">Forgot password?</a>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Log in</button>
+        </form>
+        <p class="auth-alt">New to JOB HUNT? <a href="register.html">Create an account</a></p>
+        <p class="demo-note"><b>Preview mode:</b> no real sign-in occurs. Any valid email and password opens the member dashboard preview.</p>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>

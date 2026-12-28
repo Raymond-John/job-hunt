@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>My Profile – JOB HUNT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="dash" data-root="../" data-area="user" data-page="profile">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>My Profile</h1><p>A complete profile helps our team match you with the right roles.</p></div></div>
+
+        <div class="cols-2-1">
+          <section class="panel">
+            <div class="panel-head"><h3>Personal information</h3></div>
+            <div class="panel-body">
+              <form data-demo-form data-api="updateProfile" data-success="Profile saved in demo mode. Nothing was stored on a server." data-reset="false" novalidate>
+                <div class="profile-photo">
+                  <span class="avatar avatar--lg" id="profile-photo" data-user-initials>AO</span>
+                  <div><label class="btn btn-outline btn-sm" for="photo-input"><i data-lucide="camera"></i> Change photo</label><input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only"><div class="form-hint">PNG, JPG or WEBP, up to 2 MB.</div></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label" for="fullname">Full name</label><input class="form-control" id="fullname" name="fullname" data-user-field="fullname" value="Amina Okafor" required><div class="field-error"></div></div>
+                  <div class="form-group"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" data-user-field="email" value="amina.okafor@example.com" required><div class="field-error"></div></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label" for="phone">Phone number</label><input class="form-control" id="phone" name="phone" type="tel" data-user-field="phone" value="+234 801 000 0000" required><div class="field-error"></div></div>
+                  <div class="form-group"><label class="form-label" for="location">Location</label><input class="form-control" id="location" name="location" value="Port Harcourt, Rivers State"></div>
+                </div>
+                <div class="form-group"><label class="form-label" for="summary">Professional summary</label><textarea class="form-control" id="summary" name="summary">Customer-focused graduate with 2 years of experience in retail and support roles, looking for opportunities in banking, logistics or operations.</textarea></div>
+                <div class="form-group"><label class="form-label" for="education">Education</label><textarea class="form-control" id="education" name="education" style="min-height:90px">B.Sc. Business Administration – University of Port Harcourt (2022)</textarea></div>
+                <div class="form-group"><label class="form-label" for="skill-input">Skills</label>
+                  <div class="flex gap-1"><input class="form-control" id="skill-input" placeholder="Type a skill and press Enter"><button class="btn btn-outline" type="button" id="skill-add">Add</button></div>
+                  <div class="tag-list" id="skill-list">
+                    <span class="tag">Customer service <button type="button" aria-label="Remove Customer service"><i data-lucide="x"></i></button></span>
+                    <span class="tag">MS Excel <button type="button" aria-label="Remove MS Excel"><i data-lucide="x"></i></button></span>
+                    <span class="tag">Communication <button type="button" aria-label="Remove Communication"><i data-lucide="x"></i></button></span>
+                  </div></div>
+                <button class="btn btn-primary" type="submit"><i data-lucide="save"></i> Save profile</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h3>CV / Résumé</h3></div>
+            <div class="panel-body">
+              <label class="upload-zone" for="cv-input"><i data-lucide="upload-cloud" style="width:2rem;height:2rem"></i><div style="margin-top:.5rem"><b style="color:var(--navy-900)">Click to upload your CV</b></div><small>PDF or Word, up to 5 MB</small><input id="cv-input" type="file" accept=".pdf,.doc,.docx"></label>
+              <div class="file-preview" id="cv-preview" aria-live="polite"></div>
+              <button class="btn btn-outline btn-block mt-2" data-demo="Uploading your CV"><i data-lucide="upload"></i> Upload CV</button>
+              <p class="muted mt-2 mb-0" style="font-size:.85rem">Profile completeness: <b style="color:var(--navy-900)">80%</b></p>
+              <div class="progress gold" style="margin-top:.4rem"><span style="width:80%"></span></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

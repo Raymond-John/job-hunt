@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Overview – Admin Console – JOB HUNT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="dash admin" data-root="../" data-area="admin" data-page="overview">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Admin Overview</h1><p><span data-greeting>Hello</span>, Admin · <span data-today></span></p></div>
+          <div class="btn-row"><a class="btn btn-outline" href="reports.html"><i data-lucide="chart-column"></i> Reports</a><a class="btn btn-primary" href="members.html"><i data-lucide="users"></i> Manage members</a></div></div>
+
+        <section class="kpi-grid" aria-label="Key metrics">
+          <div class="stat-card"><span class="ico"><i data-lucide="users"></i></span><div><div class="lbl">Total registered members</div><div class="val">342</div><div class="delta">+12 today</div></div></div>
+          <div class="stat-card"><span class="ico green"><i data-lucide="badge-check"></i></span><div><div class="lbl">Active subscriptions</div><div class="val">210</div></div></div>
+          <div class="stat-card"><span class="ico gold"><i data-lucide="circle-dollar-sign"></i></span><div><div class="lbl">Total revenue</div><div class="val">₦4,055,000</div></div></div>
+          <div class="stat-card"><span class="ico blue"><i data-lucide="calendar-check"></i></span><div><div class="lbl">Interview opportunities</div><div class="val">128</div></div></div>
+          <div class="stat-card"><span class="ico"><i data-lucide="file-text"></i></span><div><div class="lbl">Total applications</div><div class="val">486</div></div></div>
+          <div class="stat-card"><span class="ico gold"><i data-lucide="banknote"></i></span><div><div class="lbl">Pending withdrawals</div><div class="val">3</div></div></div>
+          <div class="stat-card"><span class="ico green"><i data-lucide="percent"></i></span><div><div class="lbl">Referral commissions</div><div class="val">₦186,000</div></div></div>
+        </section>
+
+        <div class="cols-2-1">
+          <section class="panel"><div class="panel-head"><h3>Revenue</h3><span class="badge badge-neutral">Last 6 months</span></div><div class="panel-body"><div class="chart-box"><canvas id="revenueChart" role="img" aria-label="Bar chart of monthly revenue"></canvas></div></div></section>
+          <section class="panel"><div class="panel-head"><h3>Subscriptions by plan</h3></div><div class="panel-body"><div class="chart-box"><canvas id="planChart" role="img" aria-label="Doughnut chart of subscriptions by plan"></canvas></div></div></section>
+        </div>
+
+        <div class="cols-2">
+          <section class="panel"><div class="panel-head"><h3>New member sign-ups</h3></div><div class="panel-body"><div class="chart-box" style="height:240px"><canvas id="signupChart" role="img" aria-label="Line chart of new members per month"></canvas></div></div></section>
+          <section class="panel"><div class="panel-head"><h3>Recent activity</h3></div><div class="panel-body">
+            <ul class="activity">
+              <li><span class="ico"><i data-lucide="user-plus"></i></span><div><b>Halima Yusuf registered</b><small>10 minutes ago</small></div></li>
+              <li><span class="ico"><i data-lucide="badge-check"></i></span><div><b>Tunde Bakare subscribed to Pro</b><small>45 minutes ago</small></div></li>
+              <li><span class="ico"><i data-lucide="banknote"></i></span><div><b>Withdrawal request WD-1043 submitted</b><small>1 hour ago</small></div></li>
+              <li><span class="ico"><i data-lucide="calendar-check"></i></span><div><b>Interview I-202 awaiting confirmation</b><small>3 hours ago</small></div></li>
+              <li><span class="ico"><i data-lucide="percent"></i></span><div><b>Commission CM-310 pending review</b><small>Yesterday</small></div></li>
+            </ul></div></section>
+        </div>
+
+        <section class="panel"><div class="panel-head"><h3>Needs attention</h3></div>
+          <div class="panel-body"><div class="quick-actions" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+            <a href="withdrawals.html"><i data-lucide="banknote"></i> 3 withdrawals to review</a>
+            <a href="commissions.html"><i data-lucide="percent"></i> 3 commissions pending</a>
+            <a href="interviews.html"><i data-lucide="calendar-check"></i> Confirm pending interviews</a>
+            <a href="members.html"><i data-lucide="users"></i> Review new members</a>
+          </div></div></section>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

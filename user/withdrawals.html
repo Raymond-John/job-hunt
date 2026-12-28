@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Withdrawal Requests – JOB HUNT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="dash" data-root="../" data-area="user" data-page="withdrawals">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Withdrawal Requests</h1><p>Request a payout of your approved commissions.</p></div></div>
+
+        <div class="cols-2-1">
+          <section class="panel">
+            <div class="panel-head"><h3>New withdrawal request</h3><span class="badge badge-success">Available: ₦6,000</span></div>
+            <div class="panel-body">
+              <form id="withdraw-form" data-available="6000" novalidate>
+                <div class="form-group"><label class="form-label" for="amount">Withdrawal amount (₦)</label><input class="form-control" id="amount" name="amount" type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 5000"><div class="field-error"></div><div class="form-hint">Minimum withdrawal ₦5,000 (placeholder rule).</div></div>
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label" for="bank">Bank name</label><input class="form-control" id="bank" name="bank" placeholder="e.g. First Bank"><div class="field-error"></div></div>
+                  <div class="form-group"><label class="form-label" for="accname">Account name</label><input class="form-control" id="accname" name="accname" placeholder="Name on the account"><div class="field-error"></div></div>
+                </div>
+                <div class="form-group"><label class="form-label" for="accnum">Account number</label><input class="form-control" id="accnum" name="accnum" inputmode="numeric" maxlength="10" placeholder="10-digit account number"><div class="field-error"></div></div>
+                <button class="btn btn-primary" type="submit"><i data-lucide="send"></i> Submit withdrawal request</button>
+              </form>
+            </div>
+          </section>
+          <section class="panel"><div class="panel-head"><h3>Before you request</h3></div><div class="panel-body">
+            <ul class="activity"><li><span class="ico"><i data-lucide="check"></i></span><div>Only approved commissions can be withdrawn.</div></li><li><span class="ico"><i data-lucide="check"></i></span><div>Account name should match your registered name.</div></li><li><span class="ico"><i data-lucide="check"></i></span><div>Requests are reviewed by our team before payment.</div></li></ul>
+            <div class="notice mt-2"><i data-lucide="info"></i><span>Preview only: requests made here are not sent anywhere.</span></div></div></section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Withdrawal history</h3></div>
+          <div class="table-wrap" id="withdraw-history">
+            <table class="table">
+              <thead><tr><th>Reference</th><th>Date</th><th>Amount</th><th>Bank account</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>WD-1042</td><td>01 Dec 2026</td><td>₦3,000</td><td>First Bank · ****4821</td><td><span class="badge badge-success">Paid</span></td></tr>
+                <tr><td>WD-1031</td><td>14 Nov 2026</td><td>₦6,000</td><td>First Bank · ****4821</td><td><span class="badge badge-danger">Rejected</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

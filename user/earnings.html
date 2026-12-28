@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Earnings – JOB HUNT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="dash" data-root="../" data-area="user" data-page="earnings">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Earnings</h1><p>Your referral commissions and balances.</p></div>
+          <div class="btn-row"><a class="btn btn-primary" href="withdrawals.html"><i data-lucide="banknote"></i> Request withdrawal</a></div></div>
+
+        <section class="stat-cards">
+          <div class="stat-card"><span class="ico gold"><i data-lucide="wallet"></i></span><div><div class="lbl">Total earnings</div><div class="val">₦9,000</div></div></div>
+          <div class="stat-card"><span class="ico green"><i data-lucide="circle-dollar-sign"></i></span><div><div class="lbl">Available balance</div><div class="val">₦6,000</div></div></div>
+          <div class="stat-card"><span class="ico blue"><i data-lucide="hourglass"></i></span><div><div class="lbl">Pending balance</div><div class="val">₦3,000</div></div></div>
+          <div class="stat-card"><span class="ico"><i data-lucide="arrow-up-right"></i></span><div><div class="lbl">Total withdrawals</div><div class="val">₦3,000</div></div></div>
+        </section>
+
+        <div class="cols-2-1">
+          <section class="panel"><div class="panel-head"><h3>Commission earned per month</h3></div><div class="panel-body"><div class="chart-box"><canvas id="earningsChart" role="img" aria-label="Line chart of commission earned per month"></canvas></div></div></section>
+          <section class="panel"><div class="panel-head"><h3>How balances work</h3></div><div class="panel-body">
+            <ul class="activity"><li><span class="ico"><i data-lucide="hourglass"></i></span><div><b>Pending</b><small>Commission recorded and awaiting review.</small></div></li><li><span class="ico"><i data-lucide="check-check"></i></span><div><b>Available</b><small>Approved and ready to withdraw.</small></div></li><li><span class="ico"><i data-lucide="banknote"></i></span><div><b>Withdrawn</b><small>Paid out to your bank account.</small></div></li></ul></div></section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Transaction history</h3>
+            <select class="form-control" style="width:auto" data-filter-select="#tx-table" data-col="2" aria-label="Filter by type"><option value="">All types</option><option>Commission</option><option>Withdrawal</option></select></div>
+          <div class="table-wrap" id="tx-table">
+            <table class="table">
+              <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>05 Dec 2026</td><td>Referral subscription – Tunde B.</td><td>Commission</td><td>+₦3,000</td><td><span class="badge badge-warning">Pending</span></td></tr>
+                <tr><td>01 Dec 2026</td><td>Withdrawal to bank account ****4821</td><td>Withdrawal</td><td>−₦3,000</td><td><span class="badge badge-success">Paid</span></td></tr>
+                <tr><td>28 Nov 2026</td><td>Referral subscription – Grace E.</td><td>Commission</td><td>+₦3,000</td><td><span class="badge badge-success">Approved</span></td></tr>
+                <tr><td>02 Nov 2026</td><td>Referral subscription – Chioma N.</td><td>Commission</td><td>+₦3,000</td><td><span class="badge badge-success">Approved</span></td></tr>
+                <tr><td>11 Oct 2026</td><td>Referral subscription – Halima Y.</td><td>Commission</td><td>+₦3,000</td><td><span class="badge badge-success">Approved</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

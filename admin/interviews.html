@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Interview Management – Admin Console – JOB HUNT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="dash admin" data-root="../" data-area="admin" data-page="interviews">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Interview Management</h1><p>Create interview records, assign them to members and keep statuses accurate. Mark an interview Confirmed only after the employer has verified it.</p></div>
+          <div class="btn-row"><button class="btn btn-primary" id="add-iv-btn"><i data-lucide="plus"></i> Create Interview</button></div></div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="toolbar" style="margin:0"><div class="search-box"><i data-lucide="search"></i><input class="form-control" type="search" placeholder="Search interviews…" data-filter-input="#iv-wrap" aria-label="Search interviews"></div>
+              <select class="form-control" data-filter-select="#iv-wrap" data-col="5" aria-label="Filter by status"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div>
+          </div>
+          <div class="table-wrap" id="iv-wrap">
+            <table class="table" id="interviews-table">
+              <thead><tr><th>ID</th><th>Member</th><th>Job &amp; company</th><th>Interview date</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="interview-modal"><div class="modal modal--lg" role="dialog" aria-modal="true" aria-labelledby="iv-title">
+    <div class="modal-head"><h3 id="iv-title">Create Interview Record</h3><button class="modal-close" data-modal-close aria-label="Close"><i data-lucide="x"></i></button></div>
+    <form id="interview-form" novalidate>
+      <div class="modal-body">
+        <div class="form-group"><label class="form-label" for="iv-member">Assign to member</label><select class="form-control" id="iv-member" name="member"></select><div class="field-error"></div></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="iv-job">Job title</label><input class="form-control" id="iv-job" name="job"><div class="field-error"></div></div>
+          <div class="form-group"><label class="form-label" for="iv-company">Company</label><input class="form-control" id="iv-company" name="company"><div class="field-error"></div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="iv-location">Location</label><input class="form-control" id="iv-location" name="location"></div>
+          <div class="form-group"><label class="form-label" for="iv-date">Interview date &amp; time</label><input class="form-control" id="iv-date" name="date" type="datetime-local"><div class="field-error"></div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="iv-type">Interview type</label><select class="form-control" id="iv-type" name="type"><option>In-person</option><option>Video call</option><option>Phone call</option></select></div>
+          <div class="form-group"><label class="form-label" for="iv-status">Status</label><select class="form-control" id="iv-status" name="status"><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select><div class="form-hint">Use “Confirmed” only when verified with the employer.</div></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="iv-instr">Interview instructions</label><textarea class="form-control" id="iv-instr" name="instructions"></textarea><div class="field-error"></div></div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn-outline" data-modal-close>Cancel</button><button class="btn btn-primary" type="submit">Save interview</button></div>
+    </form>
+  </div></div>
+
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

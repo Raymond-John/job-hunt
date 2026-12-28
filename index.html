@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="assets/js/theme.js"></script>
+  <title>JOB HUNT – Premium Job Placement &amp; Interview Assistance</title>
+  <meta name="description" content="JOB HUNT is a subscription-based job placement and interview assistance platform. Register, choose a plan and get help reaching genuine interview opportunities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="home">
+  <!-- Header is injected by main.js (renderPublicChrome). In PHP, replace with an include. -->
+  <header id="site-header"></header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container">
+        <div>
+          <span class="eyebrow">Job placement &amp; interview assistance</span>
+          <h1>Your Next Career Opportunity <em>Starts Here.</em></h1>
+          <p class="lead">JOB HUNT pairs you with a dedicated team that helps you find suitable roles and access genuine interview opportunities, with a personal dashboard to track every step.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold btn-lg" href="auth/register.html">Get Started <i data-lucide="arrow-right"></i></a>
+            <a class="btn btn-outline btn-lg" href="plans.html">Explore Plans</a>
+          </div>
+          <ul class="hero-points">
+            <li><i data-lucide="shield-check"></i> Transparent process</li>
+            <li><i data-lucide="layout-dashboard"></i> Personal dashboard</li>
+            <li><i data-lucide="headset"></i> Human support team</li>
+          </ul>
+        </div>
+
+        <!-- Illustrative career dashboard preview (sample content only) -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hv-card hv-main">
+            <div class="flex between items-center" style="margin-bottom:.6rem"><b style="color:var(--navy-900)">Upcoming interviews</b><span class="badge badge-info">Sample</span></div>
+            <div class="hv-row"><span class="hv-avatar">BB</span><div><b>Customer Success Associate</b><small>Brightwave Bank · Lagos</small></div><span class="badge badge-success" style="margin-left:auto">Confirmed</span></div>
+            <div class="hv-row"><span class="hv-avatar">NL</span><div><b>Logistics Coordinator</b><small>Northgate Logistics · Port Harcourt</small></div><span class="badge badge-warning" style="margin-left:auto">Pending</span></div>
+            <div class="hv-row"><span class="hv-avatar">MA</span><div><b>Junior Data Analyst</b><small>Meridian Analytics · Remote</small></div><span class="badge badge-neutral" style="margin-left:auto">Completed</span></div>
+            <div class="progress-row" style="margin:1rem 0 0"><div class="top" style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.35rem"><span>Application progress</span><b>3 of 5</b></div><div class="progress"><span style="width:60%;display:block;height:100%;background:var(--navy-800);border-radius:999px"></span></div></div>
+          </div>
+          <div class="hv-card hv-float hv-float--a"><span class="hv-dot"><i data-lucide="calendar-check"></i></span><div><b>Interview confirmed</b><small>Shown only when verified</small></div></div>
+          <div class="hv-card hv-float hv-float--b"><span class="hv-dot hv-dot--gold"><i data-lucide="users"></i></span><div><b>Referral reward</b><small>Earn when friends subscribe</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS (editable placeholders: JH.config.stats in main.js) ============ -->
+    <section class="stats-strip" aria-label="Platform statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item"><div class="stat-num"><span data-stat="members" data-count="0">0</span>+</div><div class="stat-label">Registered members</div></div>
+          <div class="stat-item"><div class="stat-num"><span data-stat="interviews" data-count="0">0</span>+</div><div class="stat-label">Interview opportunities facilitated</div></div>
+          <div class="stat-item"><div class="stat-num"><span data-stat="employers" data-count="0">0</span>+</div><div class="stat-label">Partner employers</div></div>
+          <div class="stat-item"><div class="stat-num"><span data-stat="placements" data-count="0">0</span>+</div><div class="stat-label">Successful placements</div></div>
+        </div>
+        <p class="muted text-center" style="font-size:.8rem;margin-top:.8rem">Figures are placeholders and will display verified platform numbers once connected to the database.</p>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">How it works</span><h2>Four clear steps from sign-up to interview</h2><p class="lead">A simple, transparent process with a dashboard that keeps you informed at every stage.</p></div>
+        <div class="steps">
+          <div class="step"><div class="icon-box"><i data-lucide="user-plus"></i></div><h3>Create Your Account</h3><p>Register in minutes and complete your profile and CV so our team knows your strengths.</p></div>
+          <div class="step"><div class="icon-box"><i data-lucide="badge-check"></i></div><h3>Choose Your Plan</h3><p>Pick Basic, Pro or Advance depending on how many interview opportunities you want.</p></div>
+          <div class="step"><div class="icon-box"><i data-lucide="search-check"></i></div><h3>Get Matched With Opportunities</h3><p>We review your profile and match you with suitable openings from employers.</p></div>
+          <div class="step"><div class="icon-box icon-box--gold"><i data-lucide="calendar-check"></i></div><h3>Access Interview Opportunities</h3><p>Receive interview details in your dashboard once an employer has confirmed them.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANS ============ -->
+    <section class="section section--tint" id="plans">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Subscription plans</span><h2>Choose the plan that fits your search</h2><p class="lead">Every plan includes a personal dashboard, job search assistance and application tracking.</p></div>
+        <div class="pricing">
+          <article class="plan">
+            <h3>Basic</h3><div class="plan-price"><span data-plan-price="basic">₦XX,XXX</span> <small>/ subscription</small></div><p class="plan-note">Price placeholder – to be confirmed.</p>
+            <ul><li><i data-lucide="check"></i> 1 interview opportunity</li><li><i data-lucide="check"></i> Personal member dashboard</li><li><i data-lucide="check"></i> Job search assistance</li><li><i data-lucide="check"></i> Application tracking</li></ul>
+            <button class="btn btn-outline btn-block" data-plan="basic">Subscribe</button>
+          </article>
+          <article class="plan plan--featured">
+            <span class="plan-ribbon">Most popular</span>
+            <h3>Pro</h3><div class="plan-price"><span data-plan-price="pro">₦XX,XXX</span> <small>/ subscription</small></div><p class="plan-note">Price placeholder – to be confirmed.</p>
+            <ul><li><i data-lucide="check"></i> 2 interview opportunities</li><li><i data-lucide="check"></i> Personal member dashboard</li><li><i data-lucide="check"></i> Job search assistance</li><li><i data-lucide="check"></i> Application tracking</li><li><i data-lucide="check"></i> Priority assistance</li></ul>
+            <button class="btn btn-gold btn-block" data-plan="pro">Subscribe</button>
+          </article>
+          <article class="plan">
+            <h3>Advance</h3><div class="plan-price"><span data-plan-price="advance">₦XX,XXX</span> <small>/ subscription</small></div><p class="plan-note">Price placeholder – to be confirmed.</p>
+            <ul><li><i data-lucide="check"></i> 3 interview opportunities</li><li><i data-lucide="check"></i> Personal member dashboard</li><li><i data-lucide="check"></i> Job search assistance</li><li><i data-lucide="check"></i> Application tracking</li><li><i data-lucide="check"></i> Priority assistance</li></ul>
+            <button class="btn btn-outline btn-block" data-plan="advance">Subscribe</button>
+          </article>
+        </div>
+        <p class="text-center mt-3"><a href="plans.html">Compare all plans in detail <i data-lucide="arrow-right"></i></a></p>
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Why Job Hunt</span><h2>Built around honesty and clarity</h2></div>
+        <div class="grid grid-3">
+          <div class="card card--hover feature"><div class="icon-box"><i data-lucide="shield-check"></i></div><h3>Genuine opportunities</h3><p>Interviews appear as confirmed in your dashboard only when the details have actually been verified.</p></div>
+          <div class="card card--hover feature"><div class="icon-box"><i data-lucide="layout-dashboard"></i></div><h3>One place to track everything</h3><p>Follow your subscription, interviews and applications from a clean personal dashboard.</p></div>
+          <div class="card card--hover feature"><div class="icon-box"><i data-lucide="headset"></i></div><h3>Real people helping you</h3><p>A dedicated team reviews your profile and assists with your job search from start to finish.</p></div>
+          <div class="card card--hover feature"><div class="icon-box"><i data-lucide="eye"></i></div><h3>Clear plans, no surprises</h3><p>Know exactly how many interview opportunities each plan includes before you subscribe.</p></div>
+          <div class="card card--hover feature"><div class="icon-box"><i data-lucide="lock-keyhole"></i></div><h3>Your data, protected</h3><p>We treat your personal details and CV with care and use them only to support your job search.</p></div>
+          <div class="card card--hover feature"><div class="icon-box icon-box--gold"><i data-lucide="gift"></i></div><h3>Rewarding referrals</h3><p>Earn commission when people you refer successfully subscribe to a plan.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REFERRAL ============ -->
+    <section class="section section--dark" id="referral">
+      <div class="container referral">
+        <div>
+          <span class="eyebrow">Referral programme</span>
+          <h2>Earn commission when people you refer subscribe</h2>
+          <p>Every member gets a personal referral link. Share it, and when someone registers with your link and successfully subscribes, you may earn a commission that you can request to withdraw.</p>
+          <a class="btn btn-gold" href="auth/register.html">Join and get your link</a>
+          <p style="font-size:.8rem;margin-top:1rem;color:#8ea0c7">Commission amounts and terms are set by JOB HUNT and may change. Commissions are reviewed and approved before they become available.</p>
+        </div>
+        <div class="referral-card">
+          <ol class="ref-flow">
+            <li><span class="n">1</span><div><b>Copy your referral link</b><span>Find it in the My Referrals section of your dashboard.</span></div></li>
+            <li><span class="n">2</span><div><b>Share it with friends</b><span>Anyone who registers through your link is tracked.</span></div></li>
+            <li><span class="n">3</span><div><b>They subscribe</b><span>When their subscription is successful, a commission is recorded.</span></div></li>
+            <li><span class="n">4</span><div><b>You get rewarded</b><span>Approved commissions can be requested as a withdrawal.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div>
+        <div class="faq">
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">What does JOB HUNT do? <i data-lucide="chevron-down"></i></button><div class="faq-a">We help members find suitable job openings and access genuine interview opportunities, and we give you a dashboard to track subscriptions, interviews and applications.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">Is a job offer guaranteed? <i data-lucide="chevron-down"></i></button><div class="faq-a">No. We provide placement assistance and interview access. Hiring decisions are always made by the employer, so we cannot promise a job offer.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">How many interviews does each plan include? <i data-lucide="chevron-down"></i></button><div class="faq-a">Basic includes 1 interview opportunity, Pro includes 2 and Advance includes 3. Pro and Advance also include priority assistance.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">How will I know an interview is real? <i data-lucide="chevron-down"></i></button><div class="faq-a">Interviews are labelled Pending until the details are verified. Only verified interviews are shown as Confirmed in your dashboard.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">How do referral commissions work? <i data-lucide="chevron-down"></i></button><div class="faq-a">Share your personal link. When someone you referred successfully subscribes, a commission is recorded. It is reviewed and approved before you can request a withdrawal.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">How do I contact support? <i data-lucide="chevron-down"></i></button><div class="faq-a">Use the <a href="contact.html">contact page</a> or the support options inside your dashboard.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container"><div class="cta-band"><h2>Ready to take the next step?</h2><p>Create your account today and let our team help you reach the right interviews.</p><a class="btn btn-gold btn-lg" href="auth/register.html">Create Your Account</a></div></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

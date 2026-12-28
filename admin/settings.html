@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Website Settings – Admin Console – JOB HUNT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="dash admin" data-root="../" data-area="admin" data-page="settings">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Website Settings</h1><p>Site details, referral rules and platform switches.</p></div></div>
+        <div class="cols-2">
+          <section class="panel">
+            <div class="panel-head"><h3>General</h3></div>
+            <div class="panel-body">
+              <form data-demo-form data-success="Settings saved in demo mode only." data-reset="false" novalidate>
+                <div class="form-group"><label class="form-label" for="site-name">Site name</label><input class="form-control" id="site-name" name="site" value="JOB HUNT" required><div class="field-error"></div></div>
+                <div class="form-group"><label class="form-label" for="site-email">Support email</label><input class="form-control" id="site-email" name="email" type="email" value="support@jobhunt.example" required><div class="field-error"></div></div>
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label" for="site-phone">Support phone</label><input class="form-control" id="site-phone" name="phone" value="+234 000 000 0000"></div>
+                  <div class="form-group"><label class="form-label" for="site-cur">Currency symbol</label><input class="form-control" id="site-cur" name="currency" value="₦" maxlength="3"></div>
+                </div>
+                <div class="form-group"><label class="form-label" for="site-addr">Office address</label><textarea class="form-control" id="site-addr" name="address" style="min-height:80px">[Office address placeholder], City, Country</textarea></div>
+                <button class="btn btn-primary" type="submit"><i data-lucide="save"></i> Save settings</button>
+              </form>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Referral programme</h3></div>
+            <div class="panel-body">
+              <form data-demo-form data-success="Referral rules saved in demo mode only." data-reset="false" novalidate>
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label" for="com-amt">Commission per subscription (₦)</label><input class="form-control" id="com-amt" name="commission" type="number" value="3000" min="0" required><div class="field-error"></div></div>
+                  <div class="form-group"><label class="form-label" for="min-wd">Minimum withdrawal (₦)</label><input class="form-control" id="min-wd" name="minwd" type="number" value="5000" min="0" required><div class="field-error"></div></div>
+                </div>
+                <button class="btn btn-primary" type="submit"><i data-lucide="save"></i> Save referral rules</button>
+              </form>
+              <hr style="border:0;border-top:1px solid var(--ink-100);margin:1.4rem 0">
+              <div class="switch-row"><div><b>Allow new registrations</b><small>Turn off to pause sign-ups</small></div><label class="switch"><input type="checkbox" checked data-label="New registrations"><span class="slider"></span></label></div>
+              <div class="switch-row"><div><b>Referral programme enabled</b><small>Show referral features to members</small></div><label class="switch"><input type="checkbox" checked data-label="Referral programme"><span class="slider"></span></label></div>
+              <div class="switch-row"><div><b>Maintenance mode</b><small>Show a maintenance page to visitors</small></div><label class="switch"><input type="checkbox" data-label="Maintenance mode"><span class="slider"></span></label></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

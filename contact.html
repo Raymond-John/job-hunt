@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="assets/js/theme.js"></script>
+  <title>Contact – JOB HUNT</title>
+  <meta name="description" content="Contact the JOB HUNT team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="contact">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero"><div class="container"><span class="eyebrow">Contact</span><h1>We'd love to hear from you</h1><p>Questions about plans, your account or how JOB HUNT works? Send us a message.</p></div></section>
+    <section class="section">
+      <div class="container contact-grid">
+        <div>
+          <h2>Get in touch</h2>
+          <p class="muted">Contact details below are placeholders and will be replaced with official details.</p>
+          <div class="contact-item"><span class="icon-box"><i data-lucide="mail"></i></span><div><b>Email</b><span class="muted">support@jobhunt.example</span></div></div>
+          <div class="contact-item"><span class="icon-box"><i data-lucide="phone"></i></span><div><b>Phone</b><span class="muted">+234 000 000 0000</span></div></div>
+          <div class="contact-item"><span class="icon-box"><i data-lucide="map-pin"></i></span><div><b>Office address</b><span class="muted">[Office address placeholder], City, Country</span></div></div>
+          <div class="contact-item"><span class="icon-box"><i data-lucide="clock"></i></span><div><b>Support hours</b><span class="muted">Monday – Friday, 9:00 – 17:00 (placeholder)</span></div></div>
+          <h4 style="margin-top:1.5rem">Follow us</h4>
+          <div class="socials" style="margin-top:.5rem">
+            <a href="#" data-demo="Social links" aria-label="Facebook" style="background:var(--navy-50);color:var(--navy-900)"><i data-lucide="facebook"></i></a>
+            <a href="#" data-demo="Social links" aria-label="X / Twitter" style="background:var(--navy-50);color:var(--navy-900)"><i data-lucide="twitter"></i></a>
+            <a href="#" data-demo="Social links" aria-label="LinkedIn" style="background:var(--navy-50);color:var(--navy-900)"><i data-lucide="linkedin"></i></a>
+            <a href="#" data-demo="Social links" aria-label="Instagram" style="background:var(--navy-50);color:var(--navy-900)"><i data-lucide="instagram"></i></a>
+          </div>
+        </div>
+        <div class="card" style="padding:2rem">
+          <h3>Send us a message</h3>
+          <form data-demo-form data-api="contact" data-success="Message captured in demo mode. It was not actually sent." novalidate>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="name">Full name</label><input class="form-control" id="name" name="name" required autocomplete="name"><div class="field-error"></div></div>
+              <div class="form-group"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" required autocomplete="email"><div class="field-error"></div></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="subject">Subject</label>
+              <select class="form-control" id="subject" name="subject" required><option value="">Choose a topic…</option><option>Subscription plans</option><option>My account</option><option>Interview opportunities</option><option>Referrals and commissions</option><option>Other</option></select><div class="field-error"></div></div>
+            <div class="form-group"><label class="form-label" for="message">Message</label><textarea class="form-control" id="message" name="message" required placeholder="How can we help?"></textarea><div class="field-error"></div></div>
+            <button class="btn btn-primary btn-lg" type="submit"><i data-lucide="send"></i> Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

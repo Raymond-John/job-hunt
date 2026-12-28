@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Members – Admin Console – JOB HUNT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="dash admin" data-root="../" data-area="admin" data-page="members">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Members</h1><p>Search, filter and manage member accounts.</p></div>
+          <div class="btn-row"><button class="btn btn-outline" data-demo="Exporting members"><i data-lucide="download"></i> Export</button></div></div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="toolbar" style="margin:0">
+              <div class="search-box"><i data-lucide="search"></i><input class="form-control" type="search" placeholder="Search name, email, phone…" data-filter-input="#members-table" aria-label="Search members"></div>
+              <select class="form-control" data-filter-select="#members-table" data-col="3" aria-label="Filter by plan"><option value="">All plans</option><option>Basic</option><option>Pro</option><option>Advance</option><option>Not subscribed</option></select>
+              <select class="form-control" data-filter-select="#members-table" data-col="4" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Suspended</option></select>
+            </div>
+            <span class="muted" style="font-size:.85rem"><b data-filter-count="#members-table">8</b> members</span>
+          </div>
+          <div class="table-wrap" id="members-table">
+            <table class="table">
+              <thead><tr><th>Member name</th><th>Email</th><th>Phone</th><th>Subscription plan</th><th>Account status</th><th>Registered</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr data-kind="member" data-id="m1" data-name="Amina Okafor"><td><div class="member-cell"><span class="avatar">AO</span><div><b>Amina Okafor</b><small>ID M-1001</small></div></div></td><td>amina.okafor@example.com</td><td>+234 801 000 0001</td><td><span class="badge badge-gold">Pro</span></td><td class="status-cell"><span class="badge badge-success">Active</span></td><td>01 Nov 2026</td><td><div class="row-actions"><button class="icon-action" data-view-row="Member details" title="View details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="member" data-id="m2" data-name="Tunde Bakare"><td><div class="member-cell"><span class="avatar">TB</span><div><b>Tunde Bakare</b><small>ID M-1002</small></div></div></td><td>tunde.bakare@example.com</td><td>+234 802 000 0002</td><td><span class="badge badge-gold">Pro</span></td><td class="status-cell"><span class="badge badge-success">Active</span></td><td>05 Dec 2026</td><td><div class="row-actions"><button class="icon-action" data-view-row="Member details" title="View details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="member" data-id="m3" data-name="Grace Eze"><td><div class="member-cell"><span class="avatar">GE</span><div><b>Grace Eze</b><small>ID M-1003</small></div></div></td><td>grace.eze@example.com</td><td>+234 803 000 0003</td><td><span class="badge badge-gold">Advance</span></td><td class="status-cell"><span class="badge badge-success">Active</span></td><td>28 Nov 2026</td><td><div class="row-actions"><button class="icon-action" data-view-row="Member details" title="View details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="member" data-id="m4" data-name="Ibrahim Musa"><td><div class="member-cell"><span class="avatar">IM</span><div><b>Ibrahim Musa</b><small>ID M-1004</small></div></div></td><td>ibrahim.musa@example.com</td><td>+234 804 000 0004</td><td><span class="badge badge-neutral">Not subscribed</span></td><td class="status-cell"><span class="badge badge-success">Active</span></td><td>19 Nov 2026</td><td><div class="row-actions"><button class="icon-action" data-view-row="Member details" title="View details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="member" data-id="m5" data-name="Chioma Nwosu"><td><div class="member-cell"><span class="avatar">CN</span><div><b>Chioma Nwosu</b><small>ID M-1005</small></div></div></td><td>chioma.nwosu@example.com</td><td>+234 805 000 0005</td><td><span class="badge badge-gold">Basic</span></td><td class="status-cell"><span class="badge badge-success">Active</span></td><td>02 Nov 2026</td><td><div class="row-actions"><button class="icon-action" data-view-row="Member details" title="View details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="member" data-id="m6" data-name="David Adeyemi"><td><div class="member-cell"><span class="avatar">DA</span><div><b>David Adeyemi</b><small>ID M-1006</small></div></div></td><td>david.adeyemi@example.com</td><td>+234 806 000 0006</td><td><span class="badge badge-neutral">Not subscribed</span></td><td class="status-cell"><span class="badge badge-danger">Suspended</span></td><td>24 Oct 2026</td><td><div class="row-actions"><button class="icon-action" data-view-row="Member details" title="View details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="member" data-id="m7" data-name="Halima Yusuf"><td><div class="member-cell"><span class="avatar">HY</span><div><b>Halima Yusuf</b><small>ID M-1007</small></div></div></td><td>halima.yusuf@example.com</td><td>+234 807 000 0007</td><td><span class="badge badge-gold">Basic</span></td><td class="status-cell"><span class="badge badge-success">Active</span></td><td>11 Oct 2026</td><td><div class="row-actions"><button class="icon-action" data-view-row="Member details" title="View details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="member" data-id="m8" data-name="Peter Obi-James"><td><div class="member-cell"><span class="avatar">PO</span><div><b>Peter Obi-James</b><small>ID M-1008</small></div></div></td><td>peter.obijames@example.com</td><td>+234 808 000 0008</td><td><span class="badge badge-gold">Advance</span></td><td class="status-cell"><span class="badge badge-success">Active</span></td><td>29 Sep 2026</td><td><div class="row-actions"><button class="icon-action" data-view-row="Member details" title="View details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr class="empty-row" style="display:none"><td colspan="7">No members match your filters.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination"><span>Showing sample records</span><span>Pagination will be handled by the backend</span></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

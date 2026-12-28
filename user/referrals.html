@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>My Referrals – JOB HUNT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="dash" data-root="../" data-area="user" data-page="referrals">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>My Referrals</h1><p>Share your link and earn commission when people you refer successfully subscribe.</p></div></div>
+
+        <section class="panel" style="margin-bottom:1.3rem">
+          <div class="panel-head"><h3>Your personal referral link</h3><span class="badge badge-gold">Code: AMINA-7K2P</span></div>
+          <div class="panel-body">
+            <div class="ref-box"><input id="ref-link" type="text" readonly value="" aria-label="Your referral link"><button class="btn btn-primary btn-sm" data-copy="#ref-link"><i data-lucide="copy"></i> Copy referral link</button></div>
+            <p class="muted mb-0 mt-2" style="font-size:.85rem">Commissions are reviewed and approved before they are added to your available balance.</p>
+          </div>
+        </section>
+
+        <section class="stat-cards">
+          <div class="stat-card"><span class="ico blue"><i data-lucide="mouse-pointer-click"></i></span><div><div class="lbl">Total clicks</div><div class="val">41</div></div></div>
+          <div class="stat-card"><span class="ico"><i data-lucide="user-plus"></i></span><div><div class="lbl">Registered referrals</div><div class="val">8</div></div></div>
+          <div class="stat-card"><span class="ico green"><i data-lucide="badge-check"></i></span><div><div class="lbl">Successful subscriptions</div><div class="val">4</div></div></div>
+          <div class="stat-card"><span class="ico gold"><i data-lucide="hourglass"></i></span><div><div class="lbl">Pending commissions</div><div class="val">₦3,000</div></div></div>
+          <div class="stat-card"><span class="ico green"><i data-lucide="check-check"></i></span><div><div class="lbl">Approved commissions</div><div class="val">₦9,000</div></div></div>
+          <div class="stat-card"><span class="ico gold"><i data-lucide="wallet"></i></span><div><div class="lbl">Total referral earnings</div><div class="val">₦9,000</div></div></div>
+        </section>
+
+        <div class="cols-2-1">
+          <section class="panel"><div class="panel-head"><h3>Referral statistics</h3><span class="badge badge-neutral">Last 6 months</span></div>
+            <div class="panel-body"><div class="chart-box"><canvas id="referralChart" role="img" aria-label="Bar chart of link clicks, registrations and subscriptions by month"></canvas></div></div></section>
+          <section class="panel"><div class="panel-head"><h3>Conversion</h3></div>
+            <div class="panel-body"><div class="chart-box"><canvas id="referralFunnel" role="img" aria-label="Doughnut chart of referral conversion"></canvas></div></div></section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Referral history</h3>
+            <div class="toolbar" style="margin:0"><div class="search-box"><i data-lucide="search"></i><input class="form-control" type="search" placeholder="Search…" data-filter-input="#ref-table" aria-label="Search referral history"></div>
+              <select class="form-control" data-filter-select="#ref-table" data-col="2" aria-label="Filter by subscription"><option value="">All subscriptions</option><option>Subscribed</option><option>Not subscribed</option></select></div></div>
+          <div class="table-wrap" id="ref-table">
+            <table class="table">
+              <thead><tr><th>Referred member</th><th>Registration date</th><th>Subscription status</th><th>Commission earned</th><th>Commission status</th></tr></thead>
+              <tbody>
+                <tr><td><b>Tunde B.</b></td><td>05 Dec 2026</td><td><span class="badge badge-success">Subscribed</span></td><td>₦3,000</td><td><span class="badge badge-warning">Pending</span></td></tr>
+                <tr><td><b>Grace E.</b></td><td>28 Nov 2026</td><td><span class="badge badge-success">Subscribed</span></td><td>₦3,000</td><td><span class="badge badge-success">Approved</span></td></tr>
+                <tr><td><b>Ibrahim M.</b></td><td>19 Nov 2026</td><td><span class="badge badge-neutral">Not subscribed</span></td><td>—</td><td>—</td></tr>
+                <tr><td><b>Chioma N.</b></td><td>02 Nov 2026</td><td><span class="badge badge-success">Subscribed</span></td><td>₦3,000</td><td><span class="badge badge-success">Approved</span></td></tr>
+                <tr><td><b>David A.</b></td><td>24 Oct 2026</td><td><span class="badge badge-neutral">Not subscribed</span></td><td>—</td><td>—</td></tr>
+                <tr><td><b>Halima Y.</b></td><td>11 Oct 2026</td><td><span class="badge badge-success">Subscribed</span></td><td>₦3,000</td><td><span class="badge badge-success">Approved</span></td></tr>
+                <tr><td><b>Peter O.</b></td><td>29 Sep 2026</td><td><span class="badge badge-neutral">Not subscribed</span></td><td>—</td><td>—</td></tr>
+                <tr><td><b>Ngozi A.</b></td><td>14 Sep 2026</td><td><span class="badge badge-neutral">Not subscribed</span></td><td>—</td><td>—</td></tr>
+                <tr class="empty-row" style="display:none"><td colspan="5">No referrals match your search.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

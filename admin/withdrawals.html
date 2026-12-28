@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Withdrawal Requests – Admin Console – JOB HUNT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="dash admin" data-root="../" data-area="admin" data-page="withdrawals">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Withdrawal Requests</h1><p>Approve or reject requests, then mark approved withdrawals as paid once the transfer is made. Marking as paid here does not move any money.</p></div></div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="toolbar" style="margin:0"><div class="search-box"><i data-lucide="search"></i><input class="form-control" type="search" placeholder="Search member or reference…" data-filter-input="#wd-wrap" aria-label="Search withdrawals"></div>
+              <select class="form-control" data-filter-select="#wd-wrap" data-col="5" aria-label="Filter by status"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Paid</option><option>Rejected</option></select></div>
+          </div>
+          <div class="table-wrap" id="wd-wrap">
+            <table class="table">
+              <thead><tr><th>Reference</th><th>Member</th><th>Amount</th><th>Bank account</th><th>Requested</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr data-kind="withdrawal" data-id="WD-1045" data-name="request WD-1045"><td>WD-1045</td><td><b>Amina Okafor</b></td><td>₦5,000</td><td>First Bank · Amina Okafor · ****4821</td><td>10 Dec 2026</td><td class="status-cell"><span class="badge badge-warning">Pending</span></td><td><div class="row-actions"><button class="icon-action" data-view-row="Withdrawal details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="withdrawal" data-id="WD-1044" data-name="request WD-1044"><td>WD-1044</td><td><b>Grace Eze</b></td><td>₦6,000</td><td>GTBank · Grace Eze · ****7734</td><td>09 Dec 2026</td><td class="status-cell"><span class="badge badge-warning">Pending</span></td><td><div class="row-actions"><button class="icon-action" data-view-row="Withdrawal details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="withdrawal" data-id="WD-1043" data-name="request WD-1043"><td>WD-1043</td><td><b>Tunde Bakare</b></td><td>₦9,000</td><td>Access Bank · Tunde Bakare · ****1190</td><td>08 Dec 2026</td><td class="status-cell"><span class="badge badge-warning">Pending</span></td><td><div class="row-actions"><button class="icon-action" data-view-row="Withdrawal details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="withdrawal" data-id="WD-1042" data-name="request WD-1042"><td>WD-1042</td><td><b>Amina Okafor</b></td><td>₦3,000</td><td>First Bank · Amina Okafor · ****4821</td><td>01 Dec 2026</td><td class="status-cell"><span class="badge badge-success">Approved</span></td><td><div class="row-actions"><button class="icon-action" data-view-row="Withdrawal details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="withdrawal" data-id="WD-1038" data-name="request WD-1038"><td>WD-1038</td><td><b>Chioma Nwosu</b></td><td>₦4,500</td><td>UBA · Chioma Nwosu · ****5502</td><td>22 Nov 2026</td><td class="status-cell"><span class="badge badge-success">Paid</span></td><td><div class="row-actions"><button class="icon-action" data-view-row="Withdrawal details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr data-kind="withdrawal" data-id="WD-1031" data-name="request WD-1031"><td>WD-1031</td><td><b>Amina Okafor</b></td><td>₦6,000</td><td>First Bank · Amina Okafor · ****4821</td><td>14 Nov 2026</td><td class="status-cell"><span class="badge badge-danger">Rejected</span></td><td><div class="row-actions"><button class="icon-action" data-view-row="Withdrawal details" aria-label="View details"><i data-lucide="eye"></i></button><span class="row-actions-dyn" style="display:contents"></span></div></td></tr>
+                <tr class="empty-row" style="display:none"><td colspan="7">No withdrawal requests match your filters.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

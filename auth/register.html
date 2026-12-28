@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Create Account – JOB HUNT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body data-root="../" data-page="register">
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a class="logo" href="../index.html"><span class="logo-mark"><i data-lucide="briefcase-business"></i></span><span>JOB<em>HUNT</em></span></a>
+      <div>
+        <h2>Start your search with <em>real support.</em></h2>
+        <ul class="auth-bullets">
+          <li><i data-lucide="user-plus"></i> Create your account in minutes</li>
+          <li><i data-lucide="badge-check"></i> Choose Basic, Pro or Advance</li>
+          <li><i data-lucide="calendar-check"></i> Get help reaching genuine interviews</li>
+          <li><i data-lucide="gift"></i> Earn rewards by referring others</li>
+        </ul>
+      </div>
+      <small>© JOB HUNT. Placement assistance only; job offers are not guaranteed.</small>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box" style="max-width:500px">
+        <a class="back-link" href="../index.html"><i data-lucide="arrow-left"></i> Back to home</a>
+        <h1>Create your account</h1>
+        <p class="sub">Join JOB HUNT and get matched with opportunities.</p>
+
+        <form id="register-form" novalidate>
+          <div class="form-group"><label class="form-label" for="fullname">Full name</label><input class="form-control" id="fullname" name="fullname" autocomplete="name" placeholder="e.g. Amina Okafor"><div class="field-error"></div></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="field-error"></div></div>
+            <div class="form-group"><label class="form-label" for="phone">Phone number</label><input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000"><div class="field-error"></div></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="plan">Preferred plan</label>
+            <select class="form-control" id="plan" name="plan"><option value="basic">Basic – 1 interview opportunity</option><option value="pro" selected>Pro – 2 interview opportunities</option><option value="advance">Advance – 3 interview opportunities</option></select>
+            <div class="form-hint">You can change or confirm your plan after registration.</div></div>
+          <div class="form-group"><label class="form-label" for="password">Password</label>
+            <div class="input-icon"><input class="form-control" id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button class="toggle-btn" type="button" data-toggle-password aria-label="Show password"><i data-lucide="eye"></i></button></div>
+            <div class="field-error"></div><div class="strength" data-level="0"><span></span><span></span><span></span><span></span></div><div class="strength-text"></div></div>
+          <div class="form-group"><label class="form-label" for="confirm">Confirm password</label>
+            <div class="input-icon"><input class="form-control" id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password"><button class="toggle-btn" type="button" data-toggle-password aria-label="Show password"><i data-lucide="eye"></i></button></div><div class="field-error"></div></div>
+          <div class="form-group"><label class="form-label" for="referral">Referral code <span class="muted">(optional)</span></label><input class="form-control" id="referral" name="referral" placeholder="e.g. AMINA-7K2P"><div class="field-error"></div></div>
+          <div class="form-group"><label class="check"><input type="checkbox" name="terms" id="terms"> <span>I agree to the <a href="#" data-demo="Terms and Conditions">Terms and Conditions</a> and <a href="#" data-demo="The Privacy Policy">Privacy Policy</a>.</span></label><div class="field-error"></div></div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+        </form>
+        <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+        <p class="demo-note"><b>Preview mode:</b> registration is not saved to a server.</p>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>

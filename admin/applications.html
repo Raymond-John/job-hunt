@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Applications – Admin Console – JOB HUNT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="dash admin" data-root="../" data-area="admin" data-page="applications">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Applications</h1><p>All job applications made on behalf of members.</p></div></div>
+
+        <section class="kpi-grid">
+          <div class="stat-card"><span class="ico"><i data-lucide="file-text"></i></span><div><div class="lbl">Total applications</div><div class="val">486</div></div></div>
+          <div class="stat-card"><span class="ico gold"><i data-lucide="hourglass"></i></span><div><div class="lbl">Under review</div><div class="val">142</div></div></div>
+          <div class="stat-card"><span class="ico green"><i data-lucide="user-check"></i></span><div><div class="lbl">Shortlisted</div><div class="val">73</div></div></div>
+          <div class="stat-card"><span class="ico blue"><i data-lucide="calendar-check"></i></span><div><div class="lbl">Interview stage</div><div class="val">48</div></div></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="toolbar" style="margin:0"><div class="search-box"><i data-lucide="search"></i><input class="form-control" type="search" placeholder="Search member, job, company…" data-filter-input="#app-wrap" aria-label="Search applications"></div>
+              <select class="form-control" data-filter-select="#app-wrap" data-col="4" aria-label="Filter by status"><option value="">All statuses</option><option>Submitted</option><option>Under review</option><option>Shortlisted</option><option>Rejected</option></select></div>
+          </div>
+          <div class="table-wrap" id="app-wrap">
+            <table class="table">
+              <thead><tr><th>Member</th><th>Job title</th><th>Company</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><b>Amina Okafor</b></td><td>Customer Success Associate</td><td>Brightwave Bank</td><td>02 Dec 2026</td><td><span class="badge badge-success">Shortlisted</span></td><td><button class="icon-action" data-view-row="Application details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr><td><b>Grace Eze</b></td><td>Logistics Coordinator</td><td>Northgate Logistics</td><td>28 Nov 2026</td><td><span class="badge badge-success">Shortlisted</span></td><td><button class="icon-action" data-view-row="Application details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr><td><b>Tunde Bakare</b></td><td>Junior Data Analyst</td><td>Meridian Analytics</td><td>14 Nov 2026</td><td><span class="badge badge-warning">Under review</span></td><td><button class="icon-action" data-view-row="Application details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr><td><b>Chioma Nwosu</b></td><td>Front Desk Officer</td><td>Harbor View Hotels</td><td>30 Oct 2026</td><td><span class="badge badge-danger">Rejected</span></td><td><button class="icon-action" data-view-row="Application details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr><td><b>Peter Obi-James</b></td><td>Sales Executive</td><td>Crestline Retail</td><td>21 Oct 2026</td><td><span class="badge badge-warning">Submitted</span></td><td><button class="icon-action" data-view-row="Application details" aria-label="View details"><i data-lucide="eye"></i></button></td></tr>
+                <tr class="empty-row" style="display:none"><td colspan="6">No applications match your filters.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

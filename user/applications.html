@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Job Applications – JOB HUNT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="dash" data-root="../" data-area="user" data-page="applications">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Job Applications</h1><p>Track every application made on your behalf.</p></div></div>
+        <section class="panel">
+          <div class="panel-head">
+            <div class="toolbar" style="margin:0">
+              <div class="search-box"><i data-lucide="search"></i><input class="form-control" type="search" placeholder="Search applications…" data-filter-input="#apps-table" aria-label="Search applications"></div>
+              <select class="form-control" data-filter-select="#apps-table" data-col="3" aria-label="Filter by status"><option value="">All statuses</option><option>Submitted</option><option>Under review</option><option>Shortlisted</option><option>Rejected</option></select>
+            </div>
+            <span class="muted" style="font-size:.85rem"><b data-filter-count="#apps-table">6</b> applications</span>
+          </div>
+          <div class="table-wrap" id="apps-table">
+            <table class="table">
+              <thead><tr><th>Job title</th><th>Company</th><th>Application date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><b>Customer Success Associate</b></td><td>Brightwave Bank</td><td>02 Dec 2026</td><td><span class="badge badge-success">Shortlisted</span></td><td><button class="btn btn-outline btn-sm" data-view-row="Customer Success Associate">View details</button></td></tr>
+                <tr><td><b>Logistics Coordinator</b></td><td>Northgate Logistics</td><td>28 Nov 2026</td><td><span class="badge badge-success">Shortlisted</span></td><td><button class="btn btn-outline btn-sm" data-view-row="Logistics Coordinator">View details</button></td></tr>
+                <tr><td><b>Junior Data Analyst</b></td><td>Meridian Analytics</td><td>14 Nov 2026</td><td><span class="badge badge-warning">Under review</span></td><td><button class="btn btn-outline btn-sm" data-view-row="Junior Data Analyst">View details</button></td></tr>
+                <tr><td><b>Operations Assistant</b></td><td>Sterling Foods</td><td>09 Nov 2026</td><td><span class="badge badge-warning">Under review</span></td><td><button class="btn btn-outline btn-sm" data-view-row="Operations Assistant">View details</button></td></tr>
+                <tr><td><b>Front Desk Officer</b></td><td>Harbor View Hotels</td><td>30 Oct 2026</td><td><span class="badge badge-danger">Rejected</span></td><td><button class="btn btn-outline btn-sm" data-view-row="Front Desk Officer">View details</button></td></tr>
+                <tr><td><b>Sales Executive</b></td><td>Crestline Retail</td><td>21 Oct 2026</td><td><span class="badge badge-warning">Submitted</span></td><td><button class="btn btn-outline btn-sm" data-view-row="Sales Executive">View details</button></td></tr>
+                <tr class="empty-row" style="display:none"><td colspan="5">No applications match your search.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

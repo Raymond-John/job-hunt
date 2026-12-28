@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Overview – Member Dashboard – JOB HUNT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="dash" data-root="../" data-area="user" data-page="overview">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head">
+          <div><h1><span data-greeting>Welcome back</span>, <span data-user-first>Amina</span></h1><p><span data-today></span> · Here is a summary of your job search.</p></div>
+          <div class="btn-row"><a class="btn btn-outline" href="applications.html"><i data-lucide="file-text"></i> My applications</a><a class="btn btn-primary" href="subscription.html"><i data-lucide="arrow-up-circle"></i> Upgrade plan</a></div>
+        </div>
+
+        <section class="stat-cards" aria-label="Key figures">
+          <div class="stat-card"><span class="ico"><i data-lucide="badge-check"></i></span><div><div class="lbl">Active Subscription</div><div class="val">Pro</div></div></div>
+          <div class="stat-card"><span class="ico blue"><i data-lucide="calendar-check"></i></span><div><div class="lbl">Total Interview Opportunities</div><div class="val">2</div></div></div>
+          <div class="stat-card"><span class="ico gold"><i data-lucide="hourglass"></i></span><div><div class="lbl">Interviews Remaining</div><div class="val">1</div></div></div>
+          <div class="stat-card"><span class="ico green"><i data-lucide="users"></i></span><div><div class="lbl">Total Referrals</div><div class="val">8</div></div></div>
+          <div class="stat-card"><span class="ico gold"><i data-lucide="wallet"></i></span><div><div class="lbl">Referral Earnings</div><div class="val">₦9,000</div></div></div>
+        </section>
+
+        <div class="cols-2-1">
+          <section class="panel">
+            <div class="panel-head"><h3>Application activity</h3><span class="badge badge-neutral">Last 6 months</span></div>
+            <div class="panel-body"><div class="chart-box"><canvas id="applicationsChart" role="img" aria-label="Line chart of applications and interview invites by month"></canvas></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Subscription</h3><span class="badge badge-success">Active</span></div>
+            <div class="panel-body">
+              <div class="chart-box" style="height:170px"><canvas id="interviewUseChart" role="img" aria-label="Doughnut chart: 1 interview used, 1 remaining"></canvas></div>
+              <dl class="detail-list" style="margin-top:1rem;grid-template-columns:110px 1fr">
+                <dt>Plan</dt><dd>Pro</dd><dt>Started</dt><dd>01 Nov 2026</dd><dt>Expires</dt><dd>01 Feb 2027</dd><dt>Interviews</dt><dd>1 used · 1 remaining</dd>
+              </dl>
+              <a class="btn btn-outline btn-block mt-2" href="subscription.html">Manage subscription</a>
+            </div>
+          </section>
+        </div>
+
+        <div class="cols-2">
+          <section class="panel">
+            <div class="panel-head"><h3>Upcoming interviews</h3><a href="interviews.html" class="btn btn-ghost btn-sm">View all</a></div>
+            <div class="panel-body">
+              <ul class="activity">
+                <li><span class="ico"><i data-lucide="building-2"></i></span><div><b>Customer Success Associate</b><small>Brightwave Bank · Lagos · 12 Jan 2027, 10:00</small></div><span style="margin-left:auto"><span class="badge badge-success">Confirmed</span></span></li>
+                <li><span class="ico"><i data-lucide="building-2"></i></span><div><b>Logistics Coordinator</b><small>Northgate Logistics · Port Harcourt · Date to be confirmed</small></div><span style="margin-left:auto"><span class="badge badge-warning">Pending</span></span></li>
+              </ul>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Application progress</h3></div>
+            <div class="panel-body">
+              <div class="progress-row"><div class="top"><span>Submitted</span><b>6</b></div><div class="progress"><span style="width:100%"></span></div></div>
+              <div class="progress-row"><div class="top"><span>Under review</span><b>3</b></div><div class="progress"><span style="width:50%"></span></div></div>
+              <div class="progress-row"><div class="top"><span>Shortlisted</span><b>2</b></div><div class="progress gold"><span style="width:33%"></span></div></div>
+              <div class="progress-row mb-0"><div class="top"><span>Interview stage</span><b>2</b></div><div class="progress gold"><span style="width:33%"></span></div></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="cols-2">
+          <section class="panel">
+            <div class="panel-head"><h3>Recent activity</h3></div>
+            <div class="panel-body">
+              <ul class="activity">
+                <li><span class="ico"><i data-lucide="calendar-check"></i></span><div><b>Interview confirmed</b><small>Brightwave Bank · 2 hours ago</small></div></li>
+                <li><span class="ico"><i data-lucide="users"></i></span><div><b>New referral registered</b><small>Yesterday</small></div></li>
+                <li><span class="ico"><i data-lucide="file-text"></i></span><div><b>Application under review</b><small>Meridian Analytics · 2 days ago</small></div></li>
+                <li><span class="ico"><i data-lucide="badge-check"></i></span><div><b>Pro subscription activated</b><small>01 Nov 2026</small></div></li>
+              </ul>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Quick actions</h3></div>
+            <div class="panel-body">
+              <div class="quick-actions">
+                <a href="referrals.html"><i data-lucide="share-2"></i> Copy referral link</a>
+                <a href="profile.html"><i data-lucide="upload"></i> Upload your CV</a>
+                <a href="withdrawals.html"><i data-lucide="banknote"></i> Request withdrawal</a>
+                <a href="interviews.html"><i data-lucide="calendar-check"></i> View interviews</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

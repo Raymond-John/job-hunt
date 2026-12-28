@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme.js"></script>
+  <title>Interview Opportunities – JOB HUNT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="dash" data-root="../" data-area="user" data-page="interviews">
+  <div class="dash-layout">
+    <aside id="sidebar"></aside>
+    <div class="dash-main">
+      <header id="topbar"></header>
+      <main class="dash-content">
+        <div class="page-head"><div><h1>Interview Opportunities</h1><p>Only interviews verified with the employer are shown as Confirmed.</p></div></div>
+
+        <div class="tabs" role="tablist" aria-label="Filter interviews by status">
+          <button class="tab-btn active" data-status-filter="all">All (4)</button>
+          <button class="tab-btn" data-status-filter="confirmed">Confirmed</button>
+          <button class="tab-btn" data-status-filter="pending">Pending</button>
+          <button class="tab-btn" data-status-filter="completed">Completed</button>
+          <button class="tab-btn" data-status-filter="cancelled">Cancelled</button>
+        </div>
+
+        <div class="interview-grid">
+          <article class="card interview-card" data-status="confirmed" data-title="Customer Success Associate" data-company="Brightwave Bank" data-location="Lagos" data-date="12 Jan 2027, 10:00" data-type="In-person" data-status-label="Confirmed" data-instructions="Arrive 20 minutes early with a valid ID and a printed copy of your CV. Smart business attire.">
+            <div class="top"><div><h3>Customer Success Associate</h3><div class="company">Brightwave Bank</div></div><span class="badge badge-success">Confirmed</span></div>
+            <ul class="meta-list"><li><i data-lucide="map-pin"></i> Lagos</li><li><i data-lucide="calendar"></i> 12 Jan 2027, 10:00</li><li><i data-lucide="users"></i> In-person interview</li></ul>
+            <div class="instructions"><b>Instructions:</b> Arrive 20 minutes early with a valid ID and a printed CV.</div>
+            <div class="foot"><button class="btn btn-outline btn-sm" data-view-interview>View details</button></div>
+          </article>
+
+          <article class="card interview-card" data-status="pending" data-title="Logistics Coordinator" data-company="Northgate Logistics" data-location="Port Harcourt" data-date="To be confirmed" data-type="Video call" data-status-label="Pending" data-instructions="Awaiting employer confirmation. You will be notified here once the date and link are verified.">
+            <div class="top"><div><h3>Logistics Coordinator</h3><div class="company">Northgate Logistics</div></div><span class="badge badge-warning">Pending</span></div>
+            <ul class="meta-list"><li><i data-lucide="map-pin"></i> Port Harcourt</li><li><i data-lucide="calendar"></i> Date to be confirmed</li><li><i data-lucide="video"></i> Video call (expected)</li></ul>
+            <div class="instructions"><b>Instructions:</b> Awaiting employer confirmation. Details will appear here once verified.</div>
+            <div class="foot"><button class="btn btn-outline btn-sm" data-view-interview>View details</button></div>
+          </article>
+
+          <article class="card interview-card" data-status="completed" data-title="Junior Data Analyst" data-company="Meridian Analytics" data-location="Remote" data-date="20 Nov 2026, 11:00" data-type="Video call" data-status-label="Completed" data-instructions="Interview completed. Our team will share employer feedback when it is received.">
+            <div class="top"><div><h3>Junior Data Analyst</h3><div class="company">Meridian Analytics</div></div><span class="badge badge-neutral">Completed</span></div>
+            <ul class="meta-list"><li><i data-lucide="map-pin"></i> Remote</li><li><i data-lucide="calendar"></i> 20 Nov 2026, 11:00</li><li><i data-lucide="video"></i> Video call</li></ul>
+            <div class="instructions"><b>Instructions:</b> Interview completed. Feedback will be shared when received.</div>
+            <div class="foot"><button class="btn btn-outline btn-sm" data-view-interview>View details</button></div>
+          </article>
+
+          <article class="card interview-card" data-status="cancelled" data-title="Front Desk Officer" data-company="Harbor View Hotels" data-location="Abuja" data-date="02 Dec 2026, 09:30" data-type="In-person" data-status-label="Cancelled" data-instructions="Cancelled by the employer. Contact support if you would like us to look for a replacement opportunity.">
+            <div class="top"><div><h3>Front Desk Officer</h3><div class="company">Harbor View Hotels</div></div><span class="badge badge-danger">Cancelled</span></div>
+            <ul class="meta-list"><li><i data-lucide="map-pin"></i> Abuja</li><li><i data-lucide="calendar"></i> 02 Dec 2026, 09:30</li><li><i data-lucide="users"></i> In-person interview</li></ul>
+            <div class="instructions"><b>Instructions:</b> Cancelled by the employer. Contact support for a replacement.</div>
+            <div class="foot"><button class="btn btn-outline btn-sm" data-view-interview>View details</button></div>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="side-backdrop"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>
