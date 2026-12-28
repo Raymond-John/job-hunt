@@ -5,7 +5,7 @@
    ========================================================= */
 
 const KEY = 'jobhunt_store_v1';
-const DEFAULTS = { assignments: [], adminJobs: [] };
+const DEFAULTS = { assignments: [], adminJobs: [], jobStatus: {} };
 
 function load() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }

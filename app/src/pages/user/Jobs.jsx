@@ -89,6 +89,7 @@ export default function Jobs() {
   const [report, setReport] = useState([]);
   const [adminJobs, setAdminJobs] = useState(() => store.get().adminJobs);
   const [assignments, setAssignments] = useState(() => store.assignmentsFor(CURRENT_USER.id));
+  const [jobStatus, setJobStatus] = useState(() => store.get().jobStatus || {});
 
   useEffect(() => {
     let alive = true;
@@ -99,11 +100,16 @@ export default function Jobs() {
     const unsub = store.subscribe(() => {
       setAdminJobs(store.get().adminJobs);
       setAssignments(store.assignmentsFor(CURRENT_USER.id));
+      setJobStatus(store.get().jobStatus || {});
     });
     return () => { alive = false; unsub(); };
   }, []);
 
-  const allJobs = useMemo(() => mergeJobs(remote, adminJobs), [remote, adminJobs]);
+  /* Admin-approved remote jobs get the approved badge; rejected ones are hidden. */
+  const allJobs = useMemo(() => mergeJobs(remote, adminJobs)
+    .filter((j) => jobStatus[j.id] !== 'Rejected')
+    .map((j) => jobStatus[j.id] === 'Approved' ? { ...j, status: 'Approved for Application' } : j)
+  , [remote, adminJobs, jobStatus]);
   const assignedIds = useMemo(() => new Set(assignments.map((a) => a.jobId)), [assignments]);
 
   const locations = useMemo(() => ['All', ...new Set(allJobs.map((j) => j.location).filter(Boolean))], [allJobs]);

@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { JOBS, JOB_SOURCES, AGENT_MATCHES, DEMO_USERS, CURRENT_USER } from '../../data/index.js';
 import { store } from '../../store.js';
+import { fetchRemoteJobs } from '../../services/jobsApi.js';
 import { PageHeader, Card, CardTitle, DataTable, Badge, Modal, Field, Pagination, ConfirmDialog, useToast, Icon, StatCard, Avatar } from '../../components/ui.jsx';
 import { Plus, Pencil, Trash2, Search, CheckCircle2, XCircle, Eye, UserPlus } from 'lucide-react';
 
 const emptyJob = { title: '', company: '', location: '', type: 'Hybrid', salary: '', level: 'Entry', category: 'Other', url: '', closing: '', desc: '', req: '', source: 'Manual' };
+const isRemoteJob = (j) => /^(AW|RM|JY|RO)-/.test(j.id);
 
 /* ---------------- Job management ---------------- */
 export function JobsPage() {
@@ -25,15 +27,45 @@ export function JobsPage() {
   const [assignUserId, setAssignUserId] = useState('');
   const [assignments, setAssignments] = useState(() => store.get().assignments);
 
-  const filtered = useMemo(() => jobs.filter((j) =>
+  /* Live job-board feeds — shown as "Discovered" until approved */
+  const [remote, setRemote] = useState([]);
+  const [remoteStatus, setRemoteStatus] = useState({});   // jobId -> Approved/Rejected
+  const [dismissed, setDismissed] = useState({});          // jobId -> true (deleted)
+  const [feedInfo, setFeedInfo] = useState('');
+  useEffect(() => {
+    fetchRemoteJobs().then(({ jobs, sources }) => {
+      setRemote(jobs);
+      const ok = sources.filter((s) => s.ok).length;
+      setFeedInfo(ok ? `${jobs.length} live listings from ${ok} source${ok === 1 ? '' : 's'}` : 'live feeds offline — showing sample listings');
+    }).catch(() => setFeedInfo('live feeds offline'));
+  }, []);
+
+  const allJobs = useMemo(() => [
+    ...remote.filter((j) => !dismissed[j.id]).map((j) => ({ ...j, adminStatus: remoteStatus[j.id] || 'Discovered' })),
+    ...jobs,
+  ], [remote, remoteStatus, dismissed, jobs]);
+
+  const filtered = useMemo(() => allJobs.filter((j) =>
     (status === 'All' || j.adminStatus === status) &&
     (q === '' || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase()))
-  ), [jobs, status, q]);
+  ), [allJobs, status, q]);
   const pages = Math.ceil(filtered.length / perPage);
   const rows = filtered.slice((page - 1) * perPage, page * perPage);
 
-  const setAdmin = (j, s) => { setJobs((x) => x.map((i) => i.id === j.id ? { ...i, adminStatus: s } : i)); toast(`Job ${s.toLowerCase()}.`, s === 'Approved' ? 'success' : 'warning'); };
+  const setAdmin = (j, s) => {
+    if (isRemoteJob(j)) {
+      setRemoteStatus((x) => ({ ...x, [j.id]: s }));
+      store.set({ jobStatus: { ...(store.get().jobStatus || {}), [j.id]: s } });
+    } else setJobs((x) => x.map((i) => i.id === j.id ? { ...i, adminStatus: s } : i));
+    toast(`Job ${s.toLowerCase()}.`, s === 'Approved' ? 'success' : 'warning');
+  };
   useEffect(() => store.subscribe(() => setAssignments(store.get().assignments)), []);
+
+  const removeJob = (j) => {
+    if (isRemoteJob(j)) { setDismissed((x) => ({ ...x, [j.id]: true })); return; }
+    setJobs((s) => s.filter((i) => i.id !== j.id));
+    store.removeAdminJob(j.id);
+  };
 
   const assignedCount = (jobId) => assignments.filter((a) => a.jobId === jobId).length;
 
@@ -53,7 +85,7 @@ export function JobsPage() {
 
   return (
     <div>
-      <PageHeader title="Job Management" subtitle="Review discovered jobs, add listings, approve or reject."
+      <PageHeader title="Job Management" subtitle={`Review discovered jobs, add listings, approve or reject. ${feedInfo}.`}
         actions={<button className="jh-btn jh-btn-primary jh-btn-sm" onClick={() => { setForm(emptyJob); setModal('add'); }}><Plus size={15} /> Add Job</button>} />
       <Card>
         <div className="d-flex flex-wrap gap-2 mb-3 align-items-center">
@@ -72,18 +104,21 @@ export function JobsPage() {
             { key: 'salary', label: 'Salary' },
             { key: 'source', label: 'Source', render: (r) => <span className="jh-chip">{r.source || 'Manual'}</span> },
             { key: 'adminStatus', label: 'Status', render: (r) => <Badge status={r.adminStatus} /> },
-            { key: 'actions', label: 'Actions', render: (r) => (
+            { key: 'actions', label: 'Actions', render: (r) => {
+              const remote = isRemoteJob(r);
+              return (
               <div className="d-flex gap-1">
                 <button className="jh-icon-btn" style={{ width: 30, height: 30 }} title="View" onClick={() => setView(r)}><Eye size={13} /></button>
                 {r.adminStatus === 'Discovered' && <>
                   <button className="jh-icon-btn" style={{ width: 30, height: 30, color: 'var(--jh-green)' }} title="Approve" onClick={() => setAdmin(r, 'Approved')}><CheckCircle2 size={13} /></button>
                   <button className="jh-icon-btn" style={{ width: 30, height: 30, color: 'var(--jh-red)' }} title="Reject" onClick={() => setAdmin(r, 'Rejected')}><XCircle size={13} /></button>
                 </>}
-                {r.adminStatus !== 'Discovered' && <button className="jh-icon-btn" style={{ width: 30, height: 30, color: 'var(--jh-red)' }} title="Delete" onClick={() => setConfirmDel(r)}><Trash2 size={13} /></button>}
+                {!remote && r.adminStatus !== 'Discovered' && <button className="jh-icon-btn" style={{ width: 30, height: 30, color: 'var(--jh-red)' }} title="Delete" onClick={() => setConfirmDel(r)}><Trash2 size={13} /></button>}
                 <button className="jh-icon-btn" style={{ width: 30, height: 30, color: 'var(--jh-blue)' }} title="Assign to candidate" onClick={() => { setAssignTarget(r); setAssignUserId(''); }}><UserPlus size={13} /></button>
-                <button className="jh-icon-btn" style={{ width: 30, height: 30 }} title="Edit" onClick={() => { setForm({ ...emptyJob, ...r }); setModal(r); }}><Pencil size={13} /></button>
+                {!remote && <button className="jh-icon-btn" style={{ width: 30, height: 30 }} title="Edit" onClick={() => { setForm({ ...emptyJob, ...r }); setModal(r); }}><Pencil size={13} /></button>}
               </div>
-            )},
+              );
+            }},
           ]}
           rows={rows}
         />
@@ -154,7 +189,7 @@ export function JobsPage() {
         )}
       </Modal>
 
-      <ConfirmDialog open={!!confirmDel} onClose={() => setConfirmDel(null)} onConfirm={() => { setJobs((s) => s.filter((j) => j.id !== confirmDel.id)); toast('Job deleted.', 'info'); }} danger
+      <ConfirmDialog open={!!confirmDel} onClose={() => setConfirmDel(null)} onConfirm={() => { removeJob(confirmDel); toast('Job deleted.', 'info'); }} danger
         title="Delete job" text={`Delete "${confirmDel?.title}" at ${confirmDel?.company}? This cannot be undone.`} confirmLabel="Delete" />
     </div>
   );
