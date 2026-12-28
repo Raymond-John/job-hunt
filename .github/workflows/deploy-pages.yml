@@ -1,4 +1,4 @@
-name: Deploy React app to GitHub Pages
+name: Deploy site to GitHub Pages
 
 on:
   push:
@@ -20,17 +20,28 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
 
-      - name: Build app
+      - name: Build React app
         working-directory: app
         run: |
           npm ci
           npm run build
           cp dist/index.html dist/404.html
 
+      - name: Assemble deploy directory
+        run: |
+          mkdir -p deploy/app
+          # Static marketing site stays at the site root
+          rsync -a --exclude='.git' --exclude='.github' --exclude='app' --exclude='deploy' --exclude='node_modules' ./ deploy/
+          # React SPA lives under /app/
+          cp -r app/dist/. deploy/app/
+          # GitHub Pages only honors a root 404.html — use the app shell so
+          # client-side routes under /app/ (e.g. /app/admin/jobs) resolve.
+          cp app/dist/index.html deploy/404.html
+
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: app/dist
+          publish_dir: deploy
           publish_branch: gh-pages
           force_orphan: true

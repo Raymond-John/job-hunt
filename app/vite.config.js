@@ -3,6 +3,6 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/job-hunt/',
+  base: '/job-hunt/app/',
   plugins: [react()],
 })
