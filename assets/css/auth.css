@@ -1,11 +1,11 @@
 /* =========================================================
    JOB HUNT – Authentication pages (login / register / forgot)
    ========================================================= */
-.auth-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--white); }
+.auth-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); }
 
 /* Left brand panel */
 .auth-aside { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 2.5rem 3rem; background: var(--navy-900); color: #b6c3de; }
-.auth-aside::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 360px at 90% 0%, rgba(37,99,235,.3), transparent 60%), radial-gradient(500px 300px at 0% 100%, rgba(201,162,74,.16), transparent 60%); }
+.auth-aside::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 360px at 90% 0%, rgba(201,165,91,.18), transparent 60%), radial-gradient(520px 320px at 0% 100%, rgba(59,91,140,.35), transparent 62%); }
 .auth-aside > * { position: relative; }
 .auth-aside .logo { color: #fff; }
 .auth-aside h2 { color: #fff; font-size: 2rem; margin-bottom: 1rem; }
@@ -48,7 +48,7 @@
 .auth-box { animation: fadeUp .7s var(--ease-out) both; }
 .auth-bullets li { animation: fadeUp .6s var(--ease-out) both; } .auth-bullets li:nth-child(1) { animation-delay: .25s; } .auth-bullets li:nth-child(2) { animation-delay: .35s; } .auth-bullets li:nth-child(3) { animation-delay: .45s; } .auth-bullets li:nth-child(4) { animation-delay: .55s; }
 .auth-quote { animation: fadeUp .8s .5s var(--ease-out) both; }
-.auth-box .btn-primary { box-shadow: 0 8px 20px rgba(10,26,58,.18); }
+.auth-box .btn-primary { box-shadow: 0 8px 20px rgba(11,30,61,.18); }
 .strength span { transition: background .3s, transform .3s; }
 .strength[data-level="4"] span { transform: scaleY(1.4); }
 @media (prefers-reduced-motion: reduce) { .auth-box, .auth-bullets li, .auth-quote { animation: none !important; } }
