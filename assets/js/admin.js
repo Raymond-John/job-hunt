@@ -88,15 +88,45 @@
   /* ---------- Jobs ---------- */
   pages.jobs = function () {
     let jobs = Store.load('admin_jobs', SEED_JOBS);
+    let remote = {};                                   // id -> normalized live job (this session)
+    let remoteMeta = JH.store.get('remote_jobs', {});  // id -> { job?, assigned: [], dismissed }
     const tbody = $('#jobs-table tbody'), form = $('#job-form'), title = $('#job-modal-title');
-    const render = () => {
-      tbody.innerHTML = jobs.length ? jobs.map((j) => `<tr data-id="${j.id}">
+    const statusEl = $('#jobs-feed-status');
+    let assignTarget = null;                           // { kind:'local'|'remote', job }
+
+    const remoteMetaFor = (id) => remoteMeta[id] || { assigned: [] };
+    const remoteRow = (j) => {
+      const m = remoteMetaFor(j.id), n = (m.assigned || []).length;
+      return `<tr data-id="${JH.esc(j.id)}" data-remote="1">
+        <td><b>${JH.esc(j.title)}</b><br><small class="muted">${JH.esc(j.id)} · ${JH.esc(j.source || 'live')}</small></td><td>${JH.esc(j.company)}</td><td>${JH.esc(j.location)}</td><td>${JH.esc(j.type)}</td><td>${JH.esc(j.salary)}</td><td>—</td><td>${n}</td>
+        <td><div class="row-actions"><button class="icon-action" data-job="view" title="View"><i data-lucide="eye"></i></button><button class="icon-action" data-job="assign" title="Assign to members"><i data-lucide="user-plus"></i></button><button class="icon-action danger" data-job="dismiss" title="Remove from list"><i data-lucide="trash-2"></i></button></div></td></tr>`;
+    };
+    const localRow = (j) => `<tr data-id="${j.id}">
         <td><b>${JH.esc(j.title)}</b><br><small class="muted">${j.id}</small></td><td>${JH.esc(j.company)}</td><td>${JH.esc(j.location)}</td><td>${JH.esc(j.type)}</td><td>${JH.esc(j.salary)}</td><td>${fmtDate(j.deadline)}</td><td>${j.assigned.length}</td>
-        <td><div class="row-actions"><button class="icon-action" data-job="view" title="View"><i data-lucide="eye"></i></button><button class="icon-action" data-job="assign" title="Assign to members"><i data-lucide="user-plus"></i></button><button class="icon-action" data-job="edit" title="Edit"><i data-lucide="pencil"></i></button><button class="icon-action danger" data-job="delete" title="Delete"><i data-lucide="trash-2"></i></button></div></td></tr>`).join('')
-        : '<tr class="empty-row"><td colspan="8">No job opportunities yet. Click “Add Job”.</td></tr>';
+        <td><div class="row-actions"><button class="icon-action" data-job="view" title="View"><i data-lucide="eye"></i></button><button class="icon-action" data-job="assign" title="Assign to members"><i data-lucide="user-plus"></i></button><button class="icon-action" data-job="edit" title="Edit"><i data-lucide="pencil"></i></button><button class="icon-action danger" data-job="delete" title="Delete"><i data-lucide="trash-2"></i></button></div></td></tr>`;
+
+    const render = () => {
+      const live = Object.keys(remote).filter((id) => !(remoteMeta[id] && remoteMeta[id].dismissed)).map((id) => remote[id]);
+      tbody.innerHTML = jobs.map(localRow).concat(live.map(remoteRow)).join('')
+        || '<tr class="empty-row"><td colspan="8">No job opportunities yet. Click “Add Job”.</td></tr>';
       JH.icons();
+      $$('[data-filter-input="#jobs-wrap"], [data-filter-select="#jobs-wrap"]').forEach((el) => el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input')));
     };
     render();
+
+    /* Pull live listings from the public job feeds (never throws) */
+    if (window.JHJobs) {
+      statusEl.textContent = 'Loading live jobs…';
+      JHJobs.fetchRemote().then(({ jobs: list, report }) => {
+        remote = {}; list.forEach((j) => { remote[j.id] = j; });
+        const ok = report.filter((r) => r.ok);
+        statusEl.textContent = list.length
+          ? `${list.length} live listings · ${ok.map((r) => r.name + ' ' + r.count).join(', ')}`
+          : 'Live feeds unreachable – showing saved jobs only';
+        render();
+      }).catch(() => { statusEl.textContent = 'Live feeds unreachable – showing saved jobs only'; });
+    }
+
     const openForm = (job) => {
       form.reset(); form.dataset.editing = job ? job.id : ''; title.textContent = job ? 'Edit Job Opportunity' : 'Add Job Opportunity';
       $$('.is-invalid', form).forEach((x) => JH.setFieldState(x, ''));
@@ -117,22 +147,43 @@
     });
     tbody.addEventListener('click', (e) => {
       const b = e.target.closest('[data-job]'); if (!b) return;
-      const job = jobs.find((j) => j.id === b.closest('tr').dataset.id); const a = b.dataset.job;
-      if (a === 'edit') openForm(job);
-      if (a === 'view') JH.detailsModal(job.title, [['Job ID', job.id], ['Company', job.company], ['Location', job.location], ['Job type', job.type], ['Salary range', job.salary], ['Deadline', fmtDate(job.deadline)], ['Description', job.description], ['Requirements', job.requirements], ['Assigned to', job.assigned.map(memberName).join(', ') || 'No one yet']]);
-      if (a === 'delete') JH.confirm('Delete job?', `“${job.title}” will be removed from the demo list.`, 'Delete', () => { jobs = jobs.filter((j) => j.id !== job.id); Store.save('admin_jobs', jobs); render(); JH.toast('Job deleted (demo).', 'success'); }, true);
+      const tr = b.closest('tr'), isRemote = tr.dataset.remote === '1';
+      const job = isRemote ? remote[tr.dataset.id] : jobs.find((j) => j.id === tr.dataset.id);
+      if (!job) return;
+      const a = b.dataset.job;
+      if (a === 'edit' && !isRemote) openForm(job);
+      if (a === 'view') {
+        const rows = [['Job ID', job.id], ['Company', job.company], ['Location', job.location], ['Job type', job.type], ['Salary range', job.salary], ['Deadline', isRemote ? '—' : fmtDate(job.deadline)], ['Description', job.description || '—'], ['Requirements', job.requirements || '—'], ['Assigned to', (isRemote ? remoteMetaFor(job.id).assigned : job.assigned).map(memberName).join(', ') || 'No one yet']];
+        if (job.source) rows.push(['Source', job.source]);
+        if (job.url) rows.push(['Original posting', `<a href="${JH.esc(job.url)}" target="_blank" rel="noopener">Open listing</a>`, true]);
+        JH.detailsModal(job.title, rows);
+      }
+      if (a === 'delete' && !isRemote) JH.confirm('Delete job?', `“${job.title}” will be removed from the demo list.`, 'Delete', () => { jobs = jobs.filter((j) => j.id !== job.id); Store.save('admin_jobs', jobs); render(); JH.toast('Job deleted (demo).', 'success'); }, true);
+      if (a === 'dismiss' && isRemote) JH.confirm('Remove live job?', `“${job.title}” will be hidden from this list. You can restore it by reloading after clearing saved data.`, 'Remove', () => {
+        remoteMeta[job.id] = Object.assign({}, remoteMeta[job.id], { dismissed: true });
+        JH.store.set('remote_jobs', remoteMeta); render(); JH.toast('Live job removed from the list.', 'success');
+      }, true);
       if (a === 'assign') {
+        const assigned = isRemote ? (remoteMetaFor(job.id).assigned || []) : job.assigned;
+        assignTarget = { kind: isRemote ? 'remote' : 'local', job };
         $('#assign-job-id').value = job.id; $('#assign-job-title').textContent = job.title;
-        $('#assign-list').innerHTML = MEMBERS.map((m) => `<label class="check"><input type="checkbox" name="members" value="${m[0]}" ${job.assigned.includes(m[0]) ? 'checked' : ''}> ${m[1]}</label>`).join('');
+        $('#assign-list').innerHTML = MEMBERS.map((m) => `<label class="check"><input type="checkbox" name="members" value="${m[0]}" ${assigned.includes(m[0]) ? 'checked' : ''}> ${m[1]}</label>`).join('');
         JH.modal.open('assign-modal');
       }
     });
     $('#assign-save').addEventListener('click', () => {
-      const id = $('#assign-job-id').value; const picked = $$('#assign-list input:checked').map((i) => i.value);
-      jobs = jobs.map((j) => (j.id === id ? Object.assign({}, j, { assigned: picked }) : j)); Store.save('admin_jobs', jobs); render(); JH.modal.close();
+      if (!assignTarget) return;
+      const picked = $$('#assign-list input:checked').map((i) => i.value);
+      if (assignTarget.kind === 'remote') {
+        remoteMeta[assignTarget.job.id] = Object.assign({}, remoteMeta[assignTarget.job.id], { job: assignTarget.job, assigned: picked, dismissed: false });
+        JH.store.set('remote_jobs', remoteMeta);
+      } else {
+        jobs = jobs.map((j) => (j.id === assignTarget.job.id ? Object.assign({}, j, { assigned: picked }) : j)); Store.save('admin_jobs', jobs);
+      }
+      assignTarget = null; render(); JH.modal.close();
       JH.toast(`Job assigned to ${picked.length} member(s) (demo).`, 'success');
     });
-    $('#reset-demo') && $('#reset-demo').addEventListener('click', () => { JH.store.del('admin_jobs'); jobs = Store.load('admin_jobs', SEED_JOBS); render(); JH.toast('Sample jobs restored.', 'info'); });
+    $('#reset-demo') && $('#reset-demo').addEventListener('click', () => { JH.store.del('admin_jobs'); JH.store.del('remote_jobs'); remoteMeta = {}; jobs = Store.load('admin_jobs', SEED_JOBS); render(); JH.toast('Sample jobs restored.', 'info'); });
   };
 
   /* ---------- Interviews ---------- */

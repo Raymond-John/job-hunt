@@ -343,6 +343,11 @@
     return { name, first: parts[0], initials: ((parts[0] || '')[0] + ((parts[1] || '')[0] || '')).toUpperCase(), email, phone, signedIn: !!sess, role };
   };
   JH.greeting = function () { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
+  /* Demo member id for the signed-in user (matches admin.js MEMBERS). */
+  JH.memberId = function () {
+    const map = { 'Amina Okafor': 'm1', 'Tunde Bakare': 'm2', 'Grace Eze': 'm3', 'Ibrahim Musa': 'm4', 'Chioma Nwosu': 'm5', 'David Adeyemi': 'm6', 'Halima Yusuf': 'm7', 'Peter Obi-James': 'm8' };
+    return map[JH.user().name] || null;
+  };
   /* Fill any element marked data-user-name / -first / -initials / -email, data-greeting, data-today
      and form inputs marked data-user-field="fullname|email|phone" */
   JH.applyUser = function () {

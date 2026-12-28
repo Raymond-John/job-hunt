@@ -19,13 +19,13 @@
     <div class="dash-main">
       <header id="topbar"></header>
       <main class="dash-content">
-        <div class="page-head"><div><h1>Job Opportunities</h1><p>Add, edit, delete and assign job opportunities. Records are kept in your browser for this demo.</p></div>
+        <div class="page-head"><div><h1>Job Opportunities</h1><p>Live jobs are fetched from public job boards below. Review them and assign the ones you want to members — only assigned jobs appear on a member's job page.</p></div>
           <div class="btn-row"><button class="btn btn-outline" id="reset-demo"><i data-lucide="rotate-ccw"></i> Restore sample jobs</button><button class="btn btn-primary" id="add-job-btn"><i data-lucide="plus"></i> Add Job</button></div></div>
 
         <section class="panel">
           <div class="panel-head">
             <div class="toolbar" style="margin:0"><div class="search-box"><i data-lucide="search"></i><input class="form-control" type="search" placeholder="Search jobs…" data-filter-input="#jobs-wrap" aria-label="Search jobs"></div>
-              <select class="form-control" data-filter-select="#jobs-wrap" data-col="3" aria-label="Filter by job type"><option value="">All job types</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select></div>
+              <select class="form-control" data-filter-select="#jobs-wrap" data-col="3" aria-label="Filter by job type"><option value="">All job types</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option><option>Remote</option></select><span class="muted" id="jobs-feed-status" style="font-size:.85rem;white-space:nowrap"></span></div>
           </div>
           <div class="table-wrap" id="jobs-wrap">
             <table class="table" id="jobs-table">
@@ -74,6 +74,7 @@
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/jobs-api.js"></script>
   <script src="../assets/js/admin.js"></script>
 </body>
 </html>

@@ -17,6 +17,7 @@
     user: [
       ['dashboard.html', 'layout-dashboard', 'Overview', 'overview'],
       ['subscription.html', 'badge-check', 'My Subscription', 'subscription'],
+      ['jobs.html', 'briefcase-business', 'Job Opportunities', 'jobs'],
       ['interviews.html', 'calendar-check', 'Interview Opportunities', 'interviews'],
       ['applications.html', 'file-text', 'Job Applications', 'applications'],
       ['referrals.html', 'users', 'My Referrals', 'referrals'],
@@ -169,6 +170,32 @@
     $$('.plan-option').forEach((opt) => opt.addEventListener('click', () => { $$('.plan-option').forEach((o) => o.classList.remove('selected')); opt.classList.add('selected'); form.newplan.value = opt.dataset.value; $('#upgrade-confirm').disabled = false; }));
     $('#upgrade-confirm').addEventListener('click', () => {
       JH.api.request('subscribe', { plan: form.newplan.value }).then(() => { JH.modal.close(); JH.toast('Upgrade to ' + JH.config.plans[form.newplan.value].name + ' requested (demo). Payment is not processed in this preview.', 'warning', 'Demo mode'); });
+    });
+  };
+
+  /* Job Opportunities: only jobs the admin assigned to this member */
+  pages.jobs = function () {
+    const tbody = $('#assigned-jobs'); if (!tbody) return;
+    const mid = JH.memberId && JH.memberId();
+    const adminJobs = JH.store.get('admin_jobs') || [];
+    const remoteMeta = JH.store.get('remote_jobs') || {};
+    const list = [];
+    adminJobs.forEach((j) => { if ((j.assigned || []).includes(mid)) list.push(Object.assign({ source: 'Job Hunt' }, j)); });
+    Object.keys(remoteMeta).forEach((id) => {
+      const m = remoteMeta[id];
+      if (m && m.job && !m.dismissed && (m.assigned || []).includes(mid)) list.push(m.job);
+    });
+    const esc = JH.esc;
+    tbody.innerHTML = list.length ? list.map((j) => `<tr>
+      <td><b>${esc(j.title)}</b><br><small class="muted">${esc(j.id || '')}</small></td><td>${esc(j.company)}</td><td>${esc(j.location)}</td><td>${esc(j.type)}</td><td>${esc(j.salary || '—')}</td><td>${esc(j.source || 'Job Hunt')}</td>
+      <td><button class="btn btn-outline btn-sm" data-view-job="${esc(j.id || '')}">View details</button></td></tr>`).join('')
+      : '<tr class="empty-row"><td colspan="7">No jobs assigned to you yet. The team reviews live job boards and assigns the best matches — check back soon.</td></tr>';
+    JH.icons();
+    document.querySelectorAll('[data-filter-input="#jobs-table"], [data-filter-select="#jobs-table"]').forEach((el) => el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input')));
+    tbody.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-view-job]'); if (!b) return;
+      const job = list.find((j) => String(j.id) === b.dataset.viewJob); if (!job) return;
+      JH.detailsModal(job.title, [['Company', job.company], ['Location', job.location], ['Job type', job.type], ['Salary range', job.salary || '—'], ['Source', job.source || 'Job Hunt'], ['Description', job.description || '—'], ['Requirements', job.requirements || '—']].concat(job.url ? [['Original posting', `<a href="${esc(job.url)}" target="_blank" rel="noopener">Open listing</a>`, true]] : []));
     });
   };
 
