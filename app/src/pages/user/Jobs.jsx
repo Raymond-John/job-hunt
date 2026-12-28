@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { MapPin, Briefcase, Search, Sparkles } from 'lucide-react';
-import { JOBS as CURATED_JOBS, JOB_CATEGORIES, JOB_TYPES, JOB_LEVELS, CURRENT_USER } from '../../data/index.js';
+import { JOB_CATEGORIES, JOB_TYPES, JOB_LEVELS, CURRENT_USER } from '../../data/index.js';
 import { store } from '../../store.js';
 import { PageHeader, Card, Badge, Modal, Field, Icon, Note, useToast, EmptyState } from '../../components/ui.jsx';
 
@@ -82,26 +82,20 @@ export default function Jobs() {
   const [assignedOnly, setAssignedOnly] = useState(false);
   const [selected, setSelected] = useState(null);
 
-  /* This page shows only admin-curated opportunities: jobs the admin
-     assigned to this user, jobs the admin added manually, and the
-     platform's curated listings. Live job-board feeds live in the
-     admin dashboard only. */
-  const [adminJobs, setAdminJobs] = useState(() => store.get().adminJobs);
+  /* This page shows ONLY jobs the admin assigned to this user.
+     Live feeds and job management live in the admin dashboard. */
   const [assignments, setAssignments] = useState(() => store.assignmentsFor(CURRENT_USER.id));
 
   useEffect(() => store.subscribe(() => {
-    setAdminJobs(store.get().adminJobs);
     setAssignments(store.assignmentsFor(CURRENT_USER.id));
   }), []);
 
   const assignedIds = useMemo(() => new Set(assignments.map((a) => a.jobId)), [assignments]);
 
   const allJobs = useMemo(() => {
-    const base = [...adminJobs, ...CURATED_JOBS];
-    const seen = new Set(base.map((j) => j.id));
-    const snaps = assignments.map((a) => a.job).filter((jb) => jb && !seen.has(jb.id));
-    return [...snaps, ...base];
-  }, [adminJobs, assignments]);
+    const seen = new Set();
+    return assignments.map((a) => a.job).filter((jb) => jb && !seen.has(jb.id) && seen.add(jb.id));
+  }, [assignments]);
 
   const locations = useMemo(() => ['All', ...new Set(allJobs.map((j) => j.location).filter(Boolean))], [allJobs]);
   const filtered = useMemo(() => allJobs.filter((j) =>
@@ -115,7 +109,7 @@ export default function Jobs() {
 
   return (
     <div>
-      <PageHeader title="Find Jobs" subtitle={`${filtered.length} opportunities matched and assigned by our team`} />
+      <PageHeader title="Find Jobs" subtitle={`${filtered.length} job${filtered.length === 1 ? '' : 's'} assigned to you by our team`} />
 
       {/* Filters */}
       <Card className="mb-4">
@@ -156,7 +150,7 @@ export default function Jobs() {
       </Card>
 
       {filtered.length === 0 ? (
-        <Card><EmptyState title="No jobs match your filters" text="Try broadening your search or updating your profile preferences." /></Card>
+        <Card><EmptyState title="No jobs assigned yet" text="Our team is reviewing opportunities for your profile. Check back soon — assigned jobs will appear here." /></Card>
       ) : (
         <div className="jh-jobs-grid">
           {filtered.map((j) => <JobCard key={j.id} job={j} onOpen={setSelected} assigned={assignedIds.has(j.id)} />)}
