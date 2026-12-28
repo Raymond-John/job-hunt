@@ -29,9 +29,9 @@
     },
     // Placeholder prices – replace with real pricing. Rendered into [data-plan-price].
     plans: {
-      basic:   { name: 'Basic',   price: 'XX,XXX', interviews: 1, priority: false },
-      pro:     { name: 'Pro',     price: 'XX,XXX', interviews: 2, priority: true  },
-      advance: { name: 'Advance', price: 'XX,XXX', interviews: 3, priority: true  }
+      basic:   { name: 'Basic',   price: '2,500', interviews: 1, priority: false },
+      pro:     { name: 'Pro',     price: '5,000', interviews: 2, priority: true  },
+      advance: { name: 'Advance', price: '7,500', interviews: 3, priority: true  }
     },
     socials: [
       { icon: 'facebook',  label: 'Facebook',  href: '#' },
