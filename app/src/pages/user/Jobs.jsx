@@ -5,6 +5,8 @@ import { fetchRemoteJobs, mergeJobs } from '../../services/jobsApi.js';
 import { store } from '../../store.js';
 import { PageHeader, Card, Badge, Modal, Field, Icon, Note, useToast, EmptyState } from '../../components/ui.jsx';
 
+const isRemoteJob = (j) => /^(AW|RM|JY|RO)-/.test(j.id);
+
 function JobCard({ job, onOpen, assigned }) {
   return (
     <Card hover className="jh-job-card" style={{ cursor: 'pointer' }} onClick={() => onOpen(job)}>
@@ -105,12 +107,20 @@ export default function Jobs() {
     return () => { alive = false; unsub(); };
   }, []);
 
-  /* Admin-approved remote jobs get the approved badge; rejected ones are hidden. */
-  const allJobs = useMemo(() => mergeJobs(remote, adminJobs)
-    .filter((j) => jobStatus[j.id] !== 'Rejected')
-    .map((j) => jobStatus[j.id] === 'Approved' ? { ...j, status: 'Approved for Application' } : j)
-  , [remote, adminJobs, jobStatus]);
   const assignedIds = useMemo(() => new Set(assignments.map((a) => a.jobId)), [assignments]);
+
+  /* Candidates only see curated listings: local/admin-added jobs plus
+     remote jobs the admin approved — or that were assigned to them.
+     Raw live feeds stay in the admin review queue. */
+  const allJobs = useMemo(() => {
+    const merged = mergeJobs(remote, adminJobs)
+      .filter((j) => jobStatus[j.id] !== 'Rejected')
+      .filter((j) => !isRemoteJob(j) || jobStatus[j.id] === 'Approved' || assignedIds.has(j.id))
+      .map((j) => jobStatus[j.id] === 'Approved' ? { ...j, status: 'Approved for Application' } : j);
+    const seen = new Set(merged.map((j) => j.id));
+    const snaps = assignments.map((a) => a.job).filter((jb) => jb && !seen.has(jb.id));
+    return [...snaps, ...merged];
+  }, [remote, adminJobs, jobStatus, assignments, assignedIds]);
 
   const locations = useMemo(() => ['All', ...new Set(allJobs.map((j) => j.location).filter(Boolean))], [allJobs]);
   const filtered = useMemo(() => allJobs.filter((j) =>
@@ -122,13 +132,11 @@ export default function Jobs() {
     (q === '' || `${j.title} ${j.company} ${j.skills.join(' ')}`.toLowerCase().includes(q.toLowerCase()))
   ).sort((a, b) => (assignedIds.has(b.id) ? 1 : 0) - (assignedIds.has(a.id) ? 1 : 0) || b.match - a.match), [allJobs, q, cat, type, level, loc, assignedOnly, assignedIds]);
 
-  const liveCount = report.filter((r) => r.ok).length;
-
   return (
     <div>
       <PageHeader title="Find Jobs" subtitle={
-        loading ? 'Loading opportunities…'
-        : `${filtered.length} opportunities · ${liveCount} live source${liveCount === 1 ? '' : 's'} connected`
+        loading ? 'Curating opportunities for you…'
+        : `${filtered.length} curated opportunities · reviewed by our team`
       } />
 
       {/* Live source status */}
@@ -136,7 +144,7 @@ export default function Jobs() {
         <div className="jh-note blue mb-3" style={{ alignItems: 'center' }}>
           <Radio size={16} style={{ flex: 'none', animation: 'jhPulse 1.6s infinite' }} />
           <span>
-            Live feeds: {report.map((r) => (
+            Our team reviews listings from: {report.map((r) => (
               <span key={r.name} className="jh-chip" style={{ marginRight: '.35rem', fontSize: '.72rem', background: r.ok ? 'var(--jh-green-soft)' : 'var(--jh-red-soft)', color: r.ok ? '#15803d' : '#b91c1c' }}>
                 {r.name} {r.ok ? `· ${r.count}` : '· offline'}
               </span>
