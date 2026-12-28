@@ -1,5 +1,16 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+
+/* GitHub Pages serves 404.html for unknown paths; old static-site URLs
+   like /admin/jobs.html land here — strip the suffix and redirect. */
+function StripHtmlSuffix() {
+  const loc = useLocation();
+  if (loc.pathname.endsWith('.html')) {
+    const to = loc.pathname.replace(/\.html$/, '') || '/';
+    return <Navigate to={to + loc.search + loc.hash} replace />;
+  }
+  return null;
+}
 
 import { PublicLayout } from './layouts/PublicLayout.jsx';
 import { AuthLayout } from './layouts/AuthLayout.jsx';
@@ -40,7 +51,9 @@ import AdminSettings from './pages/admin/Settings.jsx';
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <StripHtmlSuffix />
+      <Routes>
       {/* ---------- Public website ---------- */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
@@ -107,6 +120,7 @@ export default function App() {
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }
