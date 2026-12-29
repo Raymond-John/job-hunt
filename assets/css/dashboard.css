@@ -231,6 +231,13 @@ body.dash { background: var(--ink-100); }
   .interview-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
 }
 @media (max-width: 960px) {
+  /* must come after the 1100px padding shorthand above */
+  .dash-content { padding-bottom: 5.5rem; }
+}
+@media (max-width: 600px) {
+  .dash-content { padding: 1.1rem 1.1rem 5.5rem; }
+}
+@media (max-width: 960px) {
   .page-head h1 { font-size: 1.45rem; }
   .topbar { height: 62px; }
   .topbar-right { gap: .4rem; }
